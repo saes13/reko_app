@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>REKO</name>
+    </assembly>
+    <members>
+        <member name="M:REKO.Classes.FocusAutoScheduler.StartAsync">
+            <summary>Arranca el timer si no está corriendo.</summary>
+        </member>
+        <member name="M:REKO.Classes.FocusAutoScheduler.Stop">
+            <summary>Detiene el timer.</summary>
+        </member>
+        <member name="M:REKO.Classes.FocusAutoScheduler.EvaluateNowAsync">
+            <summary>Fuerza una evaluación inmediata (puedes llamarlo tras guardar horario).</summary>
+        </member>
+        <member name="M:REKO.FocusStatsService.LogMiniGameEntryAsync">
+            <summary>
+            Registra una entrada a minijuego como "descanso saludable" en el API.
+            Suma breaksTaken +1 y miniGamesPlayed +1 para la fecha de hoy.
+            </summary>
+        </member>
+        <member name="T:REKO.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

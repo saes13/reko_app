@@ -1,0 +1,283 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = true
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net9.0-android35.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = REKO
+build_property.ProjectDir = C:\Users\saess\source\repos\REKO\REKO\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/saess/source/repos/REKO/REKO/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/AprenderPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.AprenderPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\AprenderPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\AprenderPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/DescansoOcularPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.DescansoOcularPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\DescansoOcularPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\DescansoOcularPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/DetalleLeccionPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.DetalleLeccionPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\DetalleLeccionPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\DetalleLeccionPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/EditarHorarioEnfoquePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.EditarHorarioEnfoquePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\EditarHorarioEnfoquePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\EditarHorarioEnfoquePage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/EstablecerEnfoquePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.EstablecerEnfoquePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\EstablecerEnfoquePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\EstablecerEnfoquePage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/EstadisticasMemoriaPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.EstadisticasMemoriaPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\EstadisticasMemoriaPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\EstadisticasMemoriaPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/EstadisticasPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.EstadisticasPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\EstadisticasPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\EstadisticasPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/FinalQuizPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.FinalQuizPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\FinalQuizPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\FinalQuizPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/HomePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.HomePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\HomePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\HomePage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/IntervencionPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.IntervencionPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\IntervencionPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\IntervencionPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/IntroCarusel.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.IntroCarusel.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\IntroCarusel.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\IntroCarusel.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/IntroPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.IntroPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\IntroPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\IntroPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/IntroQuiz.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.IntroQuiz.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\IntroQuiz.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\IntroQuiz.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/LeccionBienestarPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.LeccionBienestarPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\LeccionBienestarPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\LeccionBienestarPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/LeccionDopaminaPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.LeccionDopaminaPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\LeccionDopaminaPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\LeccionDopaminaPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/LeccionEnfocarPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.LeccionEnfocarPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\LeccionEnfocarPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\LeccionEnfocarPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/LeccionesPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.LeccionesPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\LeccionesPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\LeccionesPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/LeccionProductividadPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.LeccionProductividadPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\LeccionProductividadPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\LeccionProductividadPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/LoginPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.LoginPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\LoginPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\LoginPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/MainPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.MainPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\MainPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\MainPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/MemoriaIntroPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.MemoriaIntroPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\MemoriaIntroPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\MemoriaIntroPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/MemoriaPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.MemoriaPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\MemoriaPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\MemoriaPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/MinijuegosPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.MinijuegosPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\MinijuegosPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\MinijuegosPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/OnboardingPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.OnboardingPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\OnboardingPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\OnboardingPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/PausaPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.PausaPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\PausaPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\PausaPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/PerfilPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.PerfilPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\PerfilPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\PerfilPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/PuzzleIntroPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.PuzzleIntroPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\PuzzleIntroPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\PuzzleIntroPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/PuzzlePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.PuzzlePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\PuzzlePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\PuzzlePage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/QuizPage1.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.QuizPage1.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QuizPage1.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QuizPage1.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/QuizPage2.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.QuizPage2.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QuizPage2.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QuizPage2.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/QuizPage3.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.QuizPage3.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QuizPage3.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QuizPage3.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/QuizPage4.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.QuizPage4.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QuizPage4.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QuizPage4.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/QuizPage5.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.QuizPage5.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QuizPage5.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QuizPage5.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/QuizPage6.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.QuizPage6.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QuizPage6.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QuizPage6.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/QuizPage7.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.QuizPage7.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QuizPage7.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QuizPage7.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/RegistroPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.RegistroPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\RegistroPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\RegistroPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/SuperFocusPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.SuperFocusPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\SuperFocusPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\SuperFocusPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/TriviaIntroPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.TriviaIntroPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\TriviaIntroPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\TriviaIntroPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Pages/TriviaPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Pages.TriviaPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\TriviaPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\TriviaPage.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
+
+[C:/Users/saess/source/repos/REKO/REKO/Themes/Home.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = REKO.Themes.Home.xaml
+build_metadata.AdditionalFiles.TargetPath = Themes\Home.xaml
+build_metadata.AdditionalFiles.RelativePath = Themes\Home.xaml

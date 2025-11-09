@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.EstablecerEnfoquePage"
+             BackgroundColor="{StaticResource ColSurface}"
+             x:Name="page">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- RESUMEN DE CONFIGURACIÓN ACTUAL -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColPrimary}" Padding="16">
+                    <VerticalStackLayout Spacing="16">
+                        <!-- Texto descriptivo -->
+                        <Label Text="Configurá tus horarios de enfoque y bloqueá las apps que más te distraen para mantenerte concentrado durante el día." 
+                               FontSize="12" 
+                               TextColor="White"
+                               LineBreakMode="WordWrap"/>
+
+                        <!-- Tarjeta de bloques actuales -->
+                        <Border Style="{StaticResource Card}" Background="White" Padding="16">
+                            <VerticalStackLayout x:Name="BloquesContainer" Spacing="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="Bloques actuales"
+                                           Grid.Column="0"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Start"
+                                           VerticalOptions="Start"
+                                           TextColor="{StaticResource ColPrimary}"/>
+
+                                    <Image Grid.Column="1"
+                                           Source="pencil.png"
+                                           HeightRequest="16" 
+                                           WidthRequest="16" 
+                                           HorizontalOptions="End"
+                                           VerticalOptions="Start">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnEditBlocksTapped"/>
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </Grid>
+
+                                <!-- Contenedor con BindableLayout para bloques dinámicos -->
+                                <VerticalStackLayout x:Name="BloquesListContainer" Spacing="8">
+                                    <BindableLayout.ItemsSource>
+                                        <x:Reference>page</x:Reference>
+                                    </BindableLayout.ItemsSource>
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate>
+                                            <HorizontalStackLayout Spacing="6">
+                                                <!-- Columna 1: Nombre del bloque con color -->
+                                                <Grid ColumnDefinitions="Auto,*">
+                                                    <BoxView Color="{Binding Color}"
+                                                                WidthRequest="8"
+                                                                HeightRequest="8"
+                                                                CornerRadius="4"
+                                                                VerticalOptions="Center"
+                                                                Margin="0,0,8,0"
+                                                                Grid.Column="0"/>
+
+                                                    <Label Text="{Binding Nombre}"
+                                                               FontSize="12"
+                                                               FontAttributes="Bold"
+                                                               TextColor="Black"
+                                                               VerticalOptions="Center"
+                                                               Grid.Column="1"/>
+                                                </Grid>
+
+                                                <!-- Columna 2: Días de la semana -->
+                                                <Label Text="{Binding DiasDisplay}"
+                                                       FontSize="11"
+                                                       TextColor="{StaticResource ColMuted}"/>
+
+                                                <!-- Columna 3: Horario -->
+                                                <Label Text="{Binding HorarioDisplay}"
+                                                       FontSize="11"
+                                                       TextColor="{StaticResource ColMuted}"/>
+                                                
+                                                <!-- Columna 4: Eliminar -->
+                                                <ImageButton Grid.Column="1"
+                                                             Source="bin.png"
+                                                             WidthRequest="20"
+                                                             HeightRequest="20"
+                                                             HorizontalOptions="End"
+                                                             Margin="10,0,0,0"
+                                                             Clicked="OnEliminarBloqueTapped"
+                                                             CommandParameter="{Binding .}"/>
+                                            </HorizontalStackLayout>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+
+                                <!-- Mensaje cuando no hay bloques -->
+                                <Label x:Name="LblSinBloques"
+                                       Text="No hay bloques configurados. Toca el lápiz para agregar."
+                                       FontSize="11"
+                                       TextColor="{StaticResource ColMuted}"
+                                       IsVisible="True"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- CALENDARIO SEMANAL -->
+                <!--<Border Style="{StaticResource Card}" Background="{StaticResource ColCard}">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="🗓️ Calendario Semanal" Style="{StaticResource TitleMD}"/>
+
+                        --><!-- Selector de semana --><!--
+                        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="10">
+                            <Button Text="‹ Semana Anterior" 
+                                    Clicked="OnPreviousWeekClicked"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{StaticResource ColPrimary}"
+                                    FontSize="12"/>
+
+                            <Label x:Name="LblSemanaActual" 
+                                   Text="Semana 15-21 Oct" 
+                                   Style="{StaticResource TitleSM}"
+                                   Grid.Column="1"/>
+
+                            <Button Text="Semana Siguiente ›" 
+                                    Clicked="OnNextWeekClicked"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{StaticResource ColPrimary}"
+                                    FontSize="12"
+                                    Grid.Column="2"/>
+                        </Grid>
+
+                        --><!-- GRID DE CALENDARIO --><!--
+                        <Grid x:Name="CalendarGrid" 
+                              ColumnDefinitions="60,*,*,*,*,*,*" 
+                              RowDefinitions="40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40"
+                              ColumnSpacing="1" 
+                              RowSpacing="1"
+                              BackgroundColor="{StaticResource ColMuted}">
+
+                            --><!-- HEADER: Horas vertical --><!--
+                            <BoxView Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource ColCard}"/>
+                            <Label Text="Hora" Grid.Row="0" Grid.Column="0" 
+                                   FontSize="10" TextColor="{StaticResource ColText}" 
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+
+                            --><!-- Horas del día --><!--
+                            <Label Text="08:00" Grid.Row="1" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="09:00" Grid.Row="2" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="10:00" Grid.Row="3" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="11:00" Grid.Row="4" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="12:00" Grid.Row="5" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="13:00" Grid.Row="6" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="14:00" Grid.Row="7" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="15:00" Grid.Row="8" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="16:00" Grid.Row="9" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="17:00" Grid.Row="10" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="18:00" Grid.Row="11" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="19:00" Grid.Row="12" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="20:00" Grid.Row="13" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="21:00" Grid.Row="14" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="22:00" Grid.Row="15" Grid.Column="0" FontSize="9" VerticalOptions="Center" HorizontalOptions="Center"/>
+
+                            --><!-- DÍAS DE LA SEMANA --><!--
+                            <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{StaticResource ColPrimary}">
+                                <Label Text="Lun" FontSize="12" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" BackgroundColor="{StaticResource ColPrimary}">
+                                <Label Text="Mar" FontSize="12" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="3" BackgroundColor="{StaticResource ColPrimary}">
+                                <Label Text="Mié" FontSize="12" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="4" BackgroundColor="{StaticResource ColPrimary}">
+                                <Label Text="Jue" FontSize="12" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="5" BackgroundColor="{StaticResource ColPrimary}">
+                                <Label Text="Vie" FontSize="12" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="6" BackgroundColor="{StaticResource ColPrimary}">
+                                <Label Text="Sáb" FontSize="12" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+
+                            --><!-- CELDAS DE HORARIO (se generan dinámicamente desde código) --><!--
+                        </Grid>
+
+                        --><!-- CONTROLES RÁPIDOS --><!--
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Text="📅 Días Laborables" 
+                                    Clicked="OnSetBusinessDaysClicked"
+                                    BackgroundColor="{StaticResource ColSurface}"
+                                    TextColor="{StaticResource ColPrimary}"
+                                    BorderColor="{StaticResource ColPrimary}"
+                                    BorderWidth="1"
+                                    CornerRadius="8"
+                                    HeightRequest="40"/>
+
+                            <Button Text="🗑️ Limpiar Todo" 
+                                    Clicked="OnClearAllClicked"
+                                    BackgroundColor="{StaticResource ColSurface}"
+                                    TextColor="{StaticResource ColWarning}"
+                                    BorderColor="{StaticResource ColWarning}"
+                                    BorderWidth="1"
+                                    CornerRadius="8"
+                                    HeightRequest="40"
+                                    Grid.Column="1"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>-->
+
+                <!-- APLICACIONES A BLOQUEAR -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCard}">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Bloquear apliaciones" Style="{StaticResource TitleMD}" Padding="0,0,0,20"/>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" RowSpacing="12">
+                            <!-- Facebook -->
+                            <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#E8F4FD" WidthRequest="40" HeightRequest="40" >
+                                <Image Source="facebook.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                                <Label Text="Facebook" FontSize="14" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Switch x:Name="SwFacebook" Grid.Row="0" Grid.Column="2" Toggled="OnToggleRedSocial" ThumbColor="{StaticResource ColPrimary}" OnColor="{StaticResource ColSecundary}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" RowSpacing="12">
+                            <!-- Instagram -->
+                            <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#FFE8F6" WidthRequest="40" HeightRequest="40" >
+                                <Image Source="instagram.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                                <Label Text="Instagram" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Red social" FontSize="11" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                            <Switch x:Name="SwInstagram" Grid.Row="1" Grid.Column="2" Toggled="OnToggleRedSocial" ThumbColor="{StaticResource ColPrimary}" OnColor="{StaticResource ColSecundary}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" RowSpacing="12">
+                            <!-- YouTube -->
+                            <Border Grid.Row="2" Grid.Column="0" BackgroundColor="#FFE8E8" WidthRequest="40" HeightRequest="40" >
+                                <Image Source="youtube.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="2">
+                                <Label Text="YouTube" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Video" FontSize="11" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                            <Switch x:Name="SwYouTube" Grid.Row="2" Grid.Column="2" Toggled="OnToggleRedSocial" ThumbColor="{StaticResource ColPrimary}" OnColor="{StaticResource ColSecundary}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" RowSpacing="12">
+                            <!-- Twitter -->
+                            <Border Grid.Row="3" Grid.Column="0" BackgroundColor="#F0F0F0" WidthRequest="40" HeightRequest="40" >
+                                <Image Source="twitter.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Row="3" Grid.Column="1" Spacing="2">
+                                <Label Text="X (Twitter)" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Red social" FontSize="11" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                            <Switch x:Name="SwTwitter" Grid.Row="3" Grid.Column="2" Toggled="OnToggleRedSocial" ThumbColor="{StaticResource ColPrimary}" OnColor="{StaticResource ColSecundary}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" RowSpacing="12">
+                            <!-- WhatsApp -->
+                            <Border Grid.Row="4" Grid.Column="0" BackgroundColor="#E8F7EA" WidthRequest="40" HeightRequest="40" >
+                                <Image Source="whatsapp.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Row="4" Grid.Column="1" Spacing="2">
+                                <Label Text="WhatsApp" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Mensajería" FontSize="11" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                            <Switch x:Name="SwWhatsApp" Grid.Row="4" Grid.Column="2" Toggled="OnToggleRedSocial" ThumbColor="{StaticResource ColPrimary}" OnColor="{StaticResource ColSecundary}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" RowSpacing="12">
+                            <!-- Telegram -->
+                            <Border Grid.Row="5" Grid.Column="0" BackgroundColor="#E8F3FF" WidthRequest="40" HeightRequest="40" >
+                                <Image Source="telegram.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit"/>
+                            </Border>
+                            <VerticalStackLayout Grid.Row="5" Grid.Column="1" Spacing="2">
+                                <Label Text="Telegram" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Mensajería" FontSize="11" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                            <Switch x:Name="SwTelegram" Grid.Row="5" Grid.Column="2" Toggled="OnToggleRedSocial" ThumbColor="{StaticResource ColPrimary}" OnColor="{StaticResource ColSecundary}"/>
+                        </Grid>
+                        
+                        <Label Text="+ Agregar otra aplicación"
+                               Margin="0,10,0,0"
+                               TextColor="{StaticResource ColPrimary}"/>
+                    </VerticalStackLayout>
+                </Border>
+                
+                <Border Style="{StaticResource Card}" Background="#FFF4CC" HeightRequest="130">
+                    <VerticalStackLayout>
+                        <HorizontalStackLayout Margin="12">
+                            <Image Source="note.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit" Margin="0,0,10,0"/>
+                            <Label Text="Nota" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource ColPrimary}"/>
+                        </HorizontalStackLayout>
+                        <Label Text="Las aplicaciones seleccionadas se bloquearán durante el horario programado. Fuera de este horario, tendrás acceso completo." 
+                               FontSize="12" 
+                               TextColor="Black"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Modal para crear/editar bloques -->
+        <Border x:Name="ModalCrearBloque"
+        IsVisible="False"
+        BackgroundColor="#80000000"
+        HorizontalOptions="Fill"
+        VerticalOptions="Fill"
+        Padding="20">
+
+            <Border Style="{StaticResource Card}" 
+            Background="White" 
+            HorizontalOptions="Center" 
+            VerticalOptions="Center"
+            WidthRequest="300"
+            Padding="20">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Título -->
+                    <Label Text="Nuevo bloque de enfoque"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="Center"/>
+
+                    <!-- Nombre del bloque -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Nombre"
+                       FontSize="12"
+                       TextColor="{StaticResource ColMuted}"/>
+                        <Entry x:Name="EntryNombreBloque"
+                       Placeholder="Trabajo"
+                       FontSize="14"
+                       TextColor="Black"/>
+                    </VerticalStackLayout>
+
+                    <!-- Horario -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Horario"
+                       FontSize="12"
+                       TextColor="{StaticResource ColMuted}"/>
+
+                        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                            <!-- Hora inicio -->
+                            <TimePicker x:Name="TimePickerInicio"
+                                        Grid.Column="0"
+                                        Format="HH:mm"
+                                        Time="09:00"
+                                        FontSize="14"/>
+
+                            <Label Text="-"
+                                   Grid.Column="1"
+                                   FontSize="14"
+                                   TextColor="Black"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"/>
+
+                            <!-- Hora fin -->
+                            <TimePicker x:Name="TimePickerFin"
+                                        Grid.Column="2"
+                                        Format="HH:mm"
+                                        Time="17:00"
+                                        FontSize="14"/>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Días de la semana -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Días"
+                       FontSize="12"
+                       TextColor="{StaticResource ColMuted}"/>
+
+                        <FlexLayout Wrap="Wrap" Margin="8,8,8,8">
+                            <Border x:Name="BtnLun" 
+                                Style="{StaticResource MiniCard}"
+                                Background="{StaticResource ColPrimary}">
+                                <Label Text="Lun" 
+                                       FontSize="11"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDiaTapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Border>
+
+                            <Border x:Name="BtnMar" 
+                            Style="{StaticResource MiniCard}"
+                            Background="{StaticResource ColPrimary}">
+                                <Label Text="Mar" 
+                               FontSize="11"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDiaTapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Border>
+
+                            <Border x:Name="BtnMie" 
+                            Style="{StaticResource MiniCard}"
+                            Background="{StaticResource ColPrimary}">
+                                <Label Text="Mié" 
+                               FontSize="11"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDiaTapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Border>
+
+                            <Border x:Name="BtnJue" 
+                            Style="{StaticResource MiniCard}"
+                            Background="{StaticResource ColPrimary}">
+                                <Label Text="Jue" 
+                               FontSize="11"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDiaTapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Border>
+
+                            <Border x:Name="BtnVie" 
+                            Style="{StaticResource MiniCard}"
+                            Background="{StaticResource ColPrimary}">
+                                <Label Text="Vie" 
+                               FontSize="11"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDiaTapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Border>
+
+                            <Border x:Name="BtnSab" 
+                            Style="{StaticResource MiniCard}"
+                            Background="{StaticResource ColMuted}">
+                                <Label Text="Sáb" 
+                               FontSize="11"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDiaTapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Border>
+
+                            <Border x:Name="BtnDom" 
+                            Style="{StaticResource MiniCard}"
+                            Background="{StaticResource ColMuted}">
+                                <Label Text="Dom" 
+                               FontSize="11"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDiaTapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Border>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Color de etiqueta -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Color de etiqueta"
+                       FontSize="12"
+                       TextColor="{StaticResource ColMuted}"/>
+
+                        <FlexLayout Wrap="Wrap" Margin="8,8,8,8">
+                            <Border x:Name="BtnColor1" 
+                                    WidthRequest="24"
+                                    HeightRequest="24"
+                                    StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="#7B61FF"
+                                    Stroke="Transparent">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnColorTapped"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+
+                            <Border x:Name="BtnColor2" 
+                                    WidthRequest="24"
+                                    HeightRequest="24"
+                                    StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="#10B981"
+                                    Stroke="Transparent">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnColorTapped"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+
+                            <Border x:Name="BtnColor3" 
+                                    WidthRequest="24"
+                                    HeightRequest="24"
+                                    StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="#F59E0B"
+                                    Stroke="Transparent">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnColorTapped"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+
+                            <Border x:Name="BtnColor4" 
+                                    WidthRequest="24"
+                                    HeightRequest="24"
+                                    StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="#EF4444"
+                                    Stroke="Transparent">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnColorTapped"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Botones -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button x:Name="BtnCancelar"
+                                Grid.Column="0"
+                                Text="Cancelar"
+                                BackgroundColor="Transparent"
+                                TextColor="{StaticResource ColMuted}"
+                                Clicked="OnCancelarBloqueClicked"/>
+
+                        <Button x:Name="BtnGuardarBloque"
+                                Grid.Column="1"
+                                Text="Guardar"
+                                BackgroundColor="{StaticResource ColPrimary}"
+                                TextColor="White"
+                                Clicked="OnGuardarBloqueClicked"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+        </Border>
+
+        <!-- Bottom Navbar -->
+        <Grid Grid.Row="2" 
+              HeightRequest="80" 
+              BackgroundColor="{StaticResource ColPrimary}"
+              Padding="0,8,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Inicio -->
+            <VerticalStackLayout Grid.Column="0" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" 
+                        Spacing="4">
+                <Image Source="home.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeIconTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+            </VerticalStackLayout>
+
+            <!-- Enfocar -->
+            <VerticalStackLayout Grid.Column="1" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" 
+                        Spacing="4">
+                <Image Source="reloj.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" />
+            </VerticalStackLayout>
+
+            <!-- Botón Central -->
+            <Border Grid.Column="2"
+                    WidthRequest="75"
+                    HeightRequest="75"
+                    VerticalOptions="Start"
+                    Stroke="Transparent"
+                    StrokeThickness="0">
+                <Image Source="plus_icon.png" 
+                       HeightRequest="62" 
+                       WidthRequest="62" 
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Descansos -->
+            <VerticalStackLayout Grid.Column="3" 
+                                 HorizontalOptions="Center" 
+                                 VerticalOptions="Center" 
+                                 Spacing="4">
+                <Image Source="libro.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Perfil -->
+            <VerticalStackLayout Grid.Column="4" 
+                                 HorizontalOptions="Center" 
+                                 VerticalOptions="Center" 
+                                 Spacing="4">
+                <Image Source="perfil.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

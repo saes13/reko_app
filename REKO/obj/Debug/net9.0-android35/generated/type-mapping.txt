@@ -1,0 +1,5 @@
+com/saes/reko/BlockNotificationService = Com.Saes.Reko.BlockNotificationService
+  <init>()V = .ctor()
+com/saes/reko/FocusMonitorService = Com.Saes.Reko.FocusMonitorService
+  <init>()V = .ctor()
+  onBind(Landroid/content/Intent;)Landroid/os/IBinder; = OnBind(Android.Content.Intent)

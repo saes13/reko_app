@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.SuperFocusPage"
+             Shell.NavBarIsVisible="False">
+
+    <!-- Fondo a pantalla completa con color fijo -->
+    <Grid RowDefinitions="Auto,*" BackgroundColor="#FFC107">
+
+        <!-- HERO -->
+        <Grid Grid.Row="0" Padding="20,28,20,16">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Super Focus"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource ColSurface}"/>
+                <Label Text="Entra en tu zona. Sin distracciones."
+                       FontSize="13"
+                       TextColor="#FFFFFFCC"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- CONTENIDO -->
+        <Grid Grid.Row="1">
+            <!-- Running Layer with Image and Progress Ring -->
+            <Grid x:Name="RunningLayer" IsVisible="False"
+                  HorizontalOptions="Fill" VerticalOptions="Fill">
+                <Grid VerticalOptions="Center" HorizontalOptions="Center">
+                    <!-- Contenedor para los círculos (centrado) -->
+                    <Grid WidthRequest="100" HeightRequest="100">
+                        <!-- Border estático para el círculo base (teal) -->
+                        <Border x:Name="ProgressBorder"
+                                Stroke="#26A69A" 
+                                StrokeThickness="10"
+                                StrokeShape="Ellipse 100,100"
+                                BackgroundColor="Transparent"/>
+
+                        <!-- Path dinámico para el arco de progreso (superpuesto) -->
+                        <Path x:Name="ProgressPath"
+                              Stroke="#26A69A"
+                              StrokeThickness="10"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Beaver Image (centrado sobre el círculo) -->
+                    <Image Source="beaver.png" 
+                           WidthRequest="250" 
+                           HeightRequest="250" 
+                           VerticalOptions="Center" 
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,20"/>
+
+                    <!-- Label de tiempo -->
+                    <Label x:Name="LblCountdown"
+                           Text="Descanso de 15 min"
+                           FontSize="18"
+                           TextColor="{StaticResource ColSurface}"
+                           VerticalOptions="End"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,20"/>
+                </Grid>
+
+                <!-- Botón finalizar (flotante, discreto) -->
+                <Button x:Name="BtnStop"
+                        Text="Finalizar"
+                        Style="{StaticResource BtnFilled}"
+                        BackgroundColor="#FF9800"
+                        WidthRequest="160"
+                        HeightRequest="48"
+                        CornerRadius="24"
+                        HorizontalOptions="Center"
+                        VerticalOptions="End"
+                        Margin="0,0,0,36"
+                        Clicked="OnStopClicked"/>
+            </Grid>
+
+            <!-- Panel blanco de configuración (sin cambios) -->
+            <ScrollView x:Name="SetupScroll" IsVisible="True">
+                <VerticalStackLayout Padding="20" Spacing="16">
+                    <Border x:Name="SetupPanel"
+                            Style="{StaticResource Card}"
+                            Background="{StaticResource ColCard}">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="Elige cuánto tiempo quieres enfocarte."
+                                   FontSize="12"
+                                   TextColor="{StaticResource ColMuted}" />
+
+                            <!-- Chips -->
+                            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                                <Button Text="15m" Style="{StaticResource BtnNeutral}"
+                                        Clicked="OnChipTimeClicked" CommandParameter="15"/>
+                                <Button Grid.Column="1" Text="25m" Style="{StaticResource BtnNeutral}"
+                                        Clicked="OnChipTimeClicked" CommandParameter="25"/>
+                                <Button Grid.Column="2" Text="45m" Style="{StaticResource BtnNeutral}"
+                                        Clicked="OnChipTimeClicked" CommandParameter="45"/>
+                                <Button Grid.Column="3" Text="60m" Style="{StaticResource BtnNeutral}"
+                                        Clicked="OnChipTimeClicked" CommandParameter="60"/>
+                            </Grid>
+
+                            <!-- Personalizado -->
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <Entry x:Name="TxtMinutos"
+                                       Placeholder="Minutos personalizados"
+                                       Keyboard="Numeric"/>
+                                <Button Grid.Column="1" Text="Iniciar"
+                                        Style="{StaticResource BtnPrimary}"
+                                        Clicked="OnStartClicked"/>
+                            </Grid>
+
+                            <Button Text="Cancelar"
+                                    Style="{StaticResource BtnNeutral}"
+                                    Clicked="OnCancelSetup"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

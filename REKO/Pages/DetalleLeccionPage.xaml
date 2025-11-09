@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.DetalleLeccionPage"
+             BackgroundColor="{StaticResource ColSurface}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- Encabezado -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColSecundarySoft}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="LblTituloLeccion"
+                               Text="Lección"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+
+                        <!--<Border Style="{StaticResource Chip}">
+                            <Label x:Name="LblDuracionLeccion"
+                                   Text="Duración: 0 min"
+                                   FontSize="12" />
+                        </Border>-->
+
+                        <Image x:Name="ImgLeccion"
+                               IsVisible="False"
+                               Aspect="AspectFill"
+                               HeightRequest="160"/>
+
+                        <Label x:Name="LblContenidoLeccion"
+                               FontSize="14"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Completar lección"
+                        Style="{StaticResource BtnPrimary}"
+                        CornerRadius="20"
+                        Clicked="OnCompletarLeccionClicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Nav con FAB central -->
+        <Grid Grid.Row="2" 
+    HeightRequest="80" 
+    BackgroundColor="{StaticResource ColPrimary}"
+    Padding="0,8,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Inicio -->
+            <VerticalStackLayout Grid.Column="0" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" 
+                        Spacing="4">
+                <Image Source="home.png" 
+                HeightRequest="50" 
+                WidthRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeIconTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Enfocar -->
+            <VerticalStackLayout Grid.Column="1" 
+                          HorizontalOptions="Center" 
+                          VerticalOptions="Center" 
+                          Spacing="4">
+                <Image Source="reloj.png" 
+                HeightRequest="50" 
+                WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Botón Central -->
+            <Border Grid.Column="2"
+                    WidthRequest="75"
+                    HeightRequest="75"
+                    VerticalOptions="Start"
+                    Stroke="Transparent"
+                    StrokeThickness="0">  
+                <Image Source="plus_icon.png" 
+                        HeightRequest="62" 
+                        WidthRequest="62" 
+                        HorizontalOptions="Center"
+                        VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Descansos -->
+            <VerticalStackLayout Grid.Column="3" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" 
+                        Spacing="4">
+                <Image Source="libro.png" 
+                HeightRequest="50" 
+                WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Perfil -->
+            <VerticalStackLayout Grid.Column="4" 
+                      HorizontalOptions="Center" 
+                      VerticalOptions="Center" 
+                      Spacing="4">
+                <Image Source="perfil.png" 
+                HeightRequest="50" 
+                WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

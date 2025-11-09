@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.QuizPage2"
+             Title="QuizPage2"
+            BackgroundColor="#4B2C75">
+    <VerticalStackLayout Padding="20" Spacing="30" VerticalOptions="Center">
+        <Image Source="reko3.png" HeightRequest="150" WidthRequest="150" HorizontalOptions="Center"/>
+        <Label Text="Solo 7 preguntas rápidas antes de comenzar tu primera lección."
+               FontSize="20" TextColor="White" HorizontalTextAlignment="Center"/>
+        <Button Text="Continuar" BackgroundColor="#FFA500" TextColor="White"
+                CornerRadius="10" Clicked="OnNextClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

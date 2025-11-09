@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.PuzzlePage"
+             Title="Puzzle de Orden"
+             BackgroundColor="{StaticResource ColSurface}">
+
+    <Grid RowDefinitions="*,Auto" Padding="20" RowSpacing="16">
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Encabezado -->
+                <Label x:Name="LblEstado"
+                       Text="Ordena los números del 1 al 8"
+                       FontSize="18"
+                       TextColor="Black"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Perfil / Configuración -->
+                <!--<Border Style="{StaticResource Card}" Background="{StaticResource ColCard}">
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                            <Label Text="Jugador" Style="{StaticResource TitleXS}" />
+                            <Entry x:Name="TxtJugador"
+                                   Placeholder="Tu nombre"
+                                   TextColor="{StaticResource ColText}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                            <Label Text="Tamaño" Style="{StaticResource TitleXS}" />
+                            <Picker x:Name="PickerDificultad">
+                                <Picker.Items>
+                                    <x:String>3x3 (8 piezas)</x:String>
+                                    <x:String>4x4 (15 piezas)</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </VerticalStackLayout>
+
+                        <Button Grid.Row="1" Grid.ColumnSpan="2"
+                                Text="Aplicar"
+                                Style="{StaticResource BtnNeutral}"
+                                Clicked="OnAplicarConfig" />
+                    </Grid>
+                </Border>-->
+
+                <!-- Stats -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                    <Border Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Tiempo" Style="{StaticResource TitleXS}" />
+                            <Label x:Name="LblTiempo" Text="00:00" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Movimientos" Style="{StaticResource TitleXS}" />
+                            <Label x:Name="LblMovimientos" Text="0" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Mejor tiempo" Style="{StaticResource TitleXS}" />
+                            <Label x:Name="LblMejorTiempo" Text="—" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Tablero -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCard}">
+                    <Grid x:Name="GridPuzzle"
+                          RowSpacing="8"
+                          ColumnSpacing="8"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center"
+                          WidthRequest="300"
+                          HeightRequest="300">
+                    </Grid>
+                </Border>
+
+                <!-- Acciones -->
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Button Text="Reiniciar"
+                            Style="{StaticResource BtnFilled}"
+                            HeightRequest="45"
+                            WidthRequest="160"
+                            CornerRadius="30"
+                            Clicked="OnReiniciarJuego" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Nav con FAB central -->
+        <Grid Grid.Row="2" HeightRequest="72" BackgroundColor="{StaticResource ColCard}" ColumnDefinitions="*,Auto,*">
+            <Grid.Shadow>
+                <Shadow Brush="#1A000000" Offset="0,-2" Radius="10" />
+            </Grid.Shadow>
+
+            <!-- Izquierda -->
+            <HorizontalStackLayout Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" Spacing="24">
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="home_icon.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHomeIconTapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Inicio" FontSize="11" TextColor="{StaticResource ColPrimary}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="time.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Enfocar" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- FAB -->
+            <Grid Grid.Column="1" WidthRequest="56" HeightRequest="56" VerticalOptions="Center">
+                <Border Background="{StaticResource ColFab}" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Border.GestureRecognizers>
+                    <Image Source="energy.png" HeightRequest="25" WidthRequest="25" Margin="15"/>
+                </Border>
+            </Grid>
+
+            <!-- Derecha -->
+            <HorizontalStackLayout Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" Spacing="24">
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="heart.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Descansos" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="user.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Perfil" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

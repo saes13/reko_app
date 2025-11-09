@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:charts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             x:Class="REKO.EstadisticasPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="14">
+
+                <!-- TIEMPO DE CONCENTRACIÓN -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCardBackground}">
+                    <VerticalStackLayout Spacing="10">
+
+                        <VerticalStackLayout Spacing="16">
+
+                            <!-- Título principal -->
+                            <Label Text="Tiempo productivo"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="Black"
+                                   HorizontalOptions="Start" />
+
+                            <!-- Sección: Todos tus bloques -->
+                            <VerticalStackLayout Spacing="12">
+                                <Label Text="Todos tus bloques:"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="Black" />
+
+                                <!-- Bloque de Trabajo -->
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <!--<Border Style="{StaticResource MiniCard}">
+                                            <Label x:Name="LblEtiqueta"
+                                                   Text="Trabajo"
+                                                   FontSize="10"
+                                                   TextColor="Black" 
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center"/>
+                                        </Border>-->
+                                        <Label x:Name="LblHorarioTrabajo"
+                                               Grid.Column="1"
+                                               Text="Lunes a Viernes • 9AM – 5PM"
+                                               FontSize="12"
+                                               TextColor="{StaticResource ColMuted}"
+                                               HorizontalTextAlignment="End" />
+                                    </Grid>
+
+                                    <!-- Línea divisoria -->
+                                    <BoxView HeightRequest="1"
+                                             BackgroundColor="#E5E7EB"
+                                             Margin="0,4,0,4" />
+
+                                    <!-- Intento de ingreso -->
+                                    <Label x:Name="LblIntentosTrabajo"
+                                           Text="Intentaste ingresar 1 vez a una aplicación."
+                                           FontSize="12"
+                                           TextColor="{StaticResource ColMuted}" />
+                                </VerticalStackLayout>
+
+                                <!-- Bloque de Estudio -->
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <!--<Border Style="{StaticResource MiniCard}">
+                                            <Label x:Name="LblTituloEstudio"
+                                                   Text="Estudio"
+                                                   FontSize="11"
+                                                   TextColor="Black" 
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center"/>
+                                        </Border>-->
+                                        <Label x:Name="LblHorarioEstudio"
+                                               Grid.Column="1"
+                                               Text="Lunes a Viernes • 6PM – 7PM"
+                                               FontSize="12"
+                                               TextColor="{StaticResource ColMuted}"
+                                               HorizontalTextAlignment="End" />
+                                    </Grid>
+
+                                    <!-- Línea divisoria -->
+                                    <BoxView HeightRequest="1"
+                                             BackgroundColor="#E5E7EB"
+                                             Margin="0,4,0,4" />
+
+                                    <!-- Intento de ingreso -->
+                                    <Label x:Name="LblIntentosEstudio"
+                                           Text="Intentaste ingresar 3 veces a una aplicación."
+                                           FontSize="12"
+                                           TextColor="{StaticResource ColMuted}" />
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+
+                            <!-- Estadística de cumplimiento -->
+                            <Border BackgroundColor="#F3F4F6"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="12,8">
+                                <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                    <!-- Icono o decoración -->
+                                    <Label Text="✧"
+                                           FontSize="16"
+                                           TextColor="{StaticResource ColPrimary}"
+                                           VerticalOptions="Center" />
+
+                                    <Label x:Name="LblCumplimiento"
+                                           Text="Cumpliste el 82% de tus bloques de concentración esta semana."
+                                           FontSize="12"
+                                           TextColor="Black"
+                                           LineBreakMode="WordWrap"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <ProgressBar x:Name="BarraConcentracion"
+                                     Progress="0"
+                                     HeightRequest="8"
+                                     ProgressColor="{StaticResource ColWarning}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- DISTRIBUCIÓN SEMANAL -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCardBackground}" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Intentos de entrar a aplicaciones" 
+                               Style="{StaticResource TitleMD}"
+                               TextColor="Black" />
+
+                        <!-- Gráfico principal -->
+                        <Grid RowDefinitions="*,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+
+                            <!-- Eje Y -->
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="0">
+                                <Label Text="3" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <BoxView HeightRequest="20" Color="Transparent" />
+                                <Label Text="2" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <BoxView HeightRequest="20" Color="Transparent" />
+                                <Label Text="1" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <BoxView HeightRequest="20" Color="Transparent" />
+                                <Label Text="0" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                            </VerticalStackLayout>
+
+                            <!-- Gráfico de barras -->
+                            <Grid Grid.Row="0" Grid.Column="1" HeightRequest="120">
+                                <BoxView HeightRequest="1" BackgroundColor="#F3F4F6" VerticalOptions="Start" />
+                                <BoxView HeightRequest="1" BackgroundColor="#F3F4F6" VerticalOptions="Center" />
+                                <BoxView HeightRequest="1" BackgroundColor="#F3F4F6" VerticalOptions="End" />
+
+                                <HorizontalStackLayout x:Name="BarrasIntentos"
+                                      Spacing="4" HorizontalOptions="Center" VerticalOptions="End" />
+                            </Grid>
+
+                            <!-- Eje X -->
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="8" HorizontalOptions="Center" Margin="0,8,0,0">
+                                <Label Text="Lun" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <Label Text="Mar" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <Label Text="Mié" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <Label Text="Jue" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <Label Text="Vie" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <Label Text="Sáb" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                                <Label Text="Dom" FontSize="10" TextColor="{StaticResource ColMuted}" />
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <Label x:Name="LblResumenIntentos"
+               Text="Intentaste entrar 16 veces esta semana. ¡Cada intento es una oportunidad de mejorar tu enfoque!"
+               FontSize="12" TextColor="{StaticResource ColMuted}" LineBreakMode="WordWrap" />
+
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+
+                        <!-- Gráfico de descansos -->
+                        <VerticalStackLayout Spacing="8" Margin="0,12,0,0">
+                            <Label Text="Descansos por hora" FontSize="14" FontAttributes="Bold" TextColor="Black" />
+
+                            <ScrollView HorizontalScrollBarVisibility="Never">
+                                <HorizontalStackLayout x:Name="EjeHoras" Spacing="4" />
+                            </ScrollView>
+
+                            <Grid HeightRequest="40">
+                                <HorizontalStackLayout x:Name="BarrasDescansos" Spacing="2" HorizontalOptions="Center" />
+                            </Grid>
+
+                            <Label x:Name="LblAnalisisDescansos"
+                                   Text="Tus descansos se concentran entre las 15 y 17 hs."
+                                   FontSize="12" TextColor="{StaticResource ColMuted}" />
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+                
+                <!-- SECCION REKO+ -->
+                <Border BackgroundColor="{StaticResource ColSecundary}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="0">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="0">
+
+                        <!-- Contenido de texto a la izquierda -->
+                        <VerticalStackLayout Grid.Column="0" 
+                                            Spacing="8"
+                                            Padding="20,20,10,20"
+                                            VerticalOptions="Start">
+                            <Image Source="icono_morado.png" 
+                                   Margin="0,0,0,10"/>
+
+                            <Label Text="Desbloquea funciones avanzadas y análisis detallado sobre tu progreso."
+                                   TextColor="White"
+                                   FontSize="14" 
+                                   LineBreakMode="WordWrap"
+                                   Margin="0" />
+
+                            <Border Style="{StaticResource MiniCard}"
+                                    Margin="0,5,0,5"
+                                    Padding="20,5,20,5"
+                                    HorizontalOptions="Start">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="IrARekoPlus"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="Quiero saber más"
+                                       FontSize="11"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Imagen a la derecha -->
+                        <Image Grid.Column="1" 
+                               Source="reko009.png"
+                               HeightRequest="175"
+                               WidthRequest="175" 
+                               HorizontalOptions="End"
+                               VerticalOptions="End"
+                               Margin="0,0,-10,-10"/>
+
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Nav con FAB central -->
+        <Grid Grid.Row="2" 
+HeightRequest="80" 
+BackgroundColor="{StaticResource ColPrimary}"
+Padding="0,8,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Inicio -->
+            <VerticalStackLayout Grid.Column="0" 
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center" 
+                    Spacing="4">
+                <Image Source="home.png" 
+            HeightRequest="50" 
+            WidthRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeIconTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Enfocar -->
+            <VerticalStackLayout Grid.Column="1" 
+                      HorizontalOptions="Center" 
+                      VerticalOptions="Center" 
+                      Spacing="4">
+                <Image Source="reloj.png" 
+            HeightRequest="50" 
+            WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Botón Central -->
+            <Border Grid.Column="2"
+                    WidthRequest="75"
+                    HeightRequest="75"
+                    VerticalOptions="Start"
+                    Stroke="Transparent"
+                    StrokeThickness="0">
+                <Image Source="plus_icon.png" 
+                        HeightRequest="62" 
+                        WidthRequest="62" 
+                        HorizontalOptions="Center"
+                        VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Descansos -->
+            <VerticalStackLayout Grid.Column="3" 
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center" 
+                    Spacing="4">
+                <Image Source="libro.png" 
+            HeightRequest="50" 
+            WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Perfil -->
+            <VerticalStackLayout Grid.Column="4" 
+                  HorizontalOptions="Center" 
+                  VerticalOptions="Center" 
+                  Spacing="4">
+                <Image Source="perfil.png" 
+            HeightRequest="50" 
+            WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.PerfilPage"
+             Title="Perfil"
+             BackgroundColor="{StaticResource ColSurface}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- Header de perfil -->
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" VerticalOptions="Center">
+                        <Border WidthRequest="56" HeightRequest="56">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="28"/>
+                            </Border.StrokeShape>
+                            <Image x:Name="ImgAvatar"
+                                   Source="profile_icon.png"
+                                   Aspect="AspectFill"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label x:Name="LblNombre"
+                                   Text="Usuario"
+                                   Style="{StaticResource TitleMD}"
+                                   TextColor="{StaticResource ColPrimaryDark}"/>
+                            <Label x:Name="LblEmail"
+                                   Text="usuario@correo.com"
+                                   FontSize="12"
+                                   TextColor="{StaticResource ColMuted}"/>
+                            <Border Style="{StaticResource Chip}">
+                                <Label x:Name="LblUserId" Text="ID: —" FontSize="12"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Resumen: XP / Racha / Enfoque 7d / Descansos 7d / Mini-games -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Mi cuenta" Style="{StaticResource TitleMD}"/>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                            <Border Style="{StaticResource MiniCard}">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="XP total" Style="{StaticResource TitleXS}"/>
+                                    <Label x:Name="LblXP" Style="{StaticResource TitleSM}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource MiniCard}">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="Racha" Style="{StaticResource TitleXS}"/>
+                                    <Label x:Name="LblRacha" Style="{StaticResource TitleSM}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Style="{StaticResource MiniCard}">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="Enfoque (7d)" Style="{StaticResource TitleXS}"/>
+                                    <Label x:Name="LblTiempoSemanal" Style="{StaticResource TitleSM}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource MiniCard}">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="Descansos (7d)" Style="{StaticResource TitleXS}"/>
+                                    <Label x:Name="LblDescansos" Style="{StaticResource TitleSM}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource MiniCard}">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="Mini-games (7d)" Style="{StaticResource TitleXS}"/>
+                                    <Label x:Name="LblMiniGames" Style="{StaticResource TitleSM}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Preferencias guardadas -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Preferencias" Style="{StaticResource TitleMD}"/>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Image Source="clock.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"/>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Horario actual" Style="{StaticResource TitleXS}"/>
+                                <Label x:Name="LblHorarioActual" FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Image Source="lock.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"/>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Apps bloqueadas" Style="{StaticResource TitleXS}"/>
+                                <Label x:Name="LblAppsBloqueadas" FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Editar perfil"
+                                    Style="{StaticResource BtnNeutral}"
+                                    Clicked="OnEditarPerfilClicked"/>
+                            <Button Text="Cerrar sesión"
+                                    Style="{StaticResource BtnFilled}"
+                                    BackgroundColor="{StaticResource ColWarning}"
+                                    Clicked="OnCerrarSesionClicked"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+                <Button Text="Ver tutorial"
+                        Style="{StaticResource BtnInfo}"
+                        Clicked="OnVerTutorialClicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Nav con FAB central -->
+        <Grid Grid.Row="2" HeightRequest="72" BackgroundColor="{StaticResource ColCard}" ColumnDefinitions="*,Auto,*">
+            <Grid.Shadow>
+                <Shadow Brush="#1A000000" Offset="0,-2" Radius="10" />
+            </Grid.Shadow>
+
+            <!-- Izquierda -->
+            <HorizontalStackLayout Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" Spacing="24">
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="home_icon.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHomeIconTapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Inicio" FontSize="11" TextColor="{StaticResource ColPrimary}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="time.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Enfocar" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- FAB -->
+            <Grid Grid.Column="1" WidthRequest="56" HeightRequest="56" VerticalOptions="Center">
+                <Border Background="{StaticResource ColFab}" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Border.GestureRecognizers>
+                    <Image Source="energy.png" HeightRequest="25" WidthRequest="25" Margin="15"/>
+                </Border>
+            </Grid>
+
+            <!-- Derecha -->
+            <HorizontalStackLayout Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" Spacing="24">
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="heart.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Descansos" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                    <Image Source="user.png" HeightRequest="22" WidthRequest="22">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Perfil" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Grid>
+
+    </Grid>
+</ContentPage>

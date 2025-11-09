@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.MainPage"
+             BackgroundColor="#EBB700">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="2*" />
+        </Grid.RowDefinitions>
+
+        <!-- Mascota y parte superior -->
+        <Grid Grid.Row="0">
+            <Image Source="things003.png"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Start"
+                   HeightRequest="100"
+                   Margin="40,0,0,0" />
+
+            <Image Source="things004.png"
+                   HorizontalOptions="End"
+                   VerticalOptions="Start"
+                   HeightRequest="140"
+                   Margin="0,0,8,70" />
+
+            <Image Source="things002.png"
+                   HorizontalOptions="End"
+                   VerticalOptions="End"
+                   HeightRequest="160"
+                   Margin="0,0,35,0" />
+
+            <Image Source="things001.png"
+                   HorizontalOptions="Start"
+                   VerticalOptions="End"
+                   HeightRequest="110"
+                   Margin="40,0,0,0" />
+
+            <Image Source="reko006.png"
+                   Aspect="AspectFit"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   HeightRequest="230"
+                   Margin="0,80,0,0" />
+        </Grid>
+
+        <Border Grid.Row="1"
+                StrokeThickness="0"
+                BackgroundColor="#199399"
+                StrokeShape="RoundRectangle 180,180,0,0"
+                Padding="25,60,25,60">
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Bienvenido a"
+                       FontSize="17"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       Margin="0,18,0,9"/>
+
+                <Image Source="icono.png"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HeightRequest="45"
+                       Aspect="AspectFit"/>
+
+                <Label Text="Tu versión más productiva"
+                       FontSize="13"
+                       TextColor="White"
+                       HorizontalOptions="Center" 
+                       Margin="0,9,0,45"/>
+
+                <Button Text="Iniciar sesión"
+                        BackgroundColor="#8E2F87"
+                        TextColor="White"
+                        FontSize="15"
+                        CornerRadius="28"
+                        HeightRequest="48"
+                        Margin="0,18,0,9"
+                        Clicked="OnLoginClicked"/>
+
+                <Button Text="Crear cuenta"
+                        BackgroundColor="White"
+                        TextColor="#8E2F87"
+                        FontSize="15"
+                        CornerRadius="28"
+                        HeightRequest="48"
+                        Margin="0,0,0,9"
+                        Clicked="OnStartClicked"/>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

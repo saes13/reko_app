@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.PausaPage"
+             BackgroundColor="{StaticResource ColPage}">
+    <VerticalStackLayout>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+              ColumnSpacing="15" RowSpacing="15">
+
+            <!-- Tarjetas -->
+            <Border Grid.Row="0" Grid.Column="0"
+                    Style="{StaticResource Card}"
+                    Background="{StaticResource ColCard}">  
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image Source="stretching.png" HeightRequest="50"/>
+                    <Label Text="Estiramiento"
+                           FontSize="12"
+                           TextColor="{StaticResource ColPrimaryDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="0"
+                    Style="{StaticResource Card}"
+                    Background="{StaticResource ColCard}">  
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image Source="yoga1.png" HeightRequest="50"/>
+                    <Label Text="Yoga"
+                           FontSize="12"
+                           TextColor="{StaticResource ColPrimaryDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="0" Grid.Column="1"
+                    Style="{StaticResource Card}"
+                    Background="{StaticResource ColCard}">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image Source="yoga2.png" HeightRequest="50"/>
+                    <Label Text="Dormir"
+                           FontSize="12"
+                           TextColor="{StaticResource ColPrimaryDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1"
+                    Style="{StaticResource Card}"
+                    Background="{StaticResource ColCard}">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image Source="exercise.png" HeightRequest="50"/>
+                    <Label Text="Calentamiento"
+                           FontSize="12"
+                           TextColor="{StaticResource ColPrimaryDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="0"
+                    Style="{StaticResource Card}"
+                    Background="{StaticResource ColCard}">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image Source="exercise2.png" HeightRequest="50"/>
+                    <Label Text="Saltar"
+                           FontSize="12"
+                           TextColor="{StaticResource ColPrimaryDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="1"
+                    Style="{StaticResource Card}"
+                    Background="{StaticResource ColCard}">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image Source="yoga1.png" HeightRequest="50"/>
+                    <Label Text="Estiramiento"
+                           FontSize="12"
+                           TextColor="{StaticResource ColPrimaryDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

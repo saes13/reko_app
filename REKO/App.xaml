@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- ======================= Paleta ======================= -->
+            <Color x:Key="ColPrimary">#8e2f87</Color>
+            <Color x:Key="ColPrimaryDark">#3A235F</Color>
+            <Color x:Key="ColPrimarySoft">#8d6cbc</Color>
+            <Color x:Key="ColPrimaryAlternative">#a393bd</Color>
+            <Color x:Key="ColSecundary">#ebb700</Color>
+            <Color x:Key="ColSecundaryDark">#5E48D6</Color>
+            <Color x:Key="ColSecundarySoft">#fff4cc</Color>
+            <Color x:Key="ColSurface">#FFF7F2</Color>
+            <Color x:Key="ColCard">#FFFFFF</Color>
+            <Color x:Key="ColText">#1B1B1F</Color>
+            <Color x:Key="ColMuted">#8A8A8E</Color>
+            <Color x:Key="ColCardBackground">#E9E9E2</Color>
+            <Color x:Key="ColSuccess">#34C759</Color>
+            <Color x:Key="ColInfo">#06B6D4</Color>
+            <Color x:Key="ColLearn">#199399</Color>
+            <Color x:Key="ColWarning">#FFB020</Color>
+            <Color x:Key="ColPage">#FFF7F2</Color>
+            <Color x:Key="ColWarningSoft">#FFF4E5</Color>
+            <Color x:Key="ColWarningLight">#FFCDA8</Color>
+            <Color x:Key="ColWarningDark">#B45309</Color>
+            <Color x:Key="ColPlus">#e7a445</Color>
+            <Color x:Key="ColError">#FF3838</Color>
+            <Color x:Key="ColFocus">#532922</Color>
+            <Color x:Key="ColFab">#FEC006</Color>
+
+            <!-- ======================= Estilos base ======================= -->
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColText}" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="BackgroundColor" Value="{StaticResource ColCard}" />
+                <Setter Property="TextColor" Value="{StaticResource ColText}" />
+                <Setter Property="Padding" Value="18,0" />
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource ColText}" />
+                <Setter Property="PlaceholderColor" Value="#9AA0A6" />
+                <Setter Property="BackgroundColor" Value="{StaticResource ColCard}" />
+            </Style>
+
+            <!-- ======================= Tipografías/jerarquía ======================= -->
+            <Style x:Key="TitleXS" TargetType="Label">
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="#5E5873" />
+            </Style>
+
+            <Style x:Key="TitleSM" TargetType="Label">
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+
+            <Style x:Key="TitleMD" TargetType="Label">
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="18" />
+            </Style>
+
+            <!-- ====== NUEVO: algunos XAML piden TitleS exactamente ====== -->
+            <Style x:Key="TitleS" TargetType="Label" BasedOn="{StaticResource TitleSM}" />
+
+            <!-- ======================= Contenedores / Cards ======================= -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource ColCard}" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="16" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#14000000" Offset="0,4" Radius="12" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="MiniCard" TargetType="Border" BasedOn="{StaticResource Card}">
+                <Setter Property="Padding" Value="12" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#10000000" Offset="0,2" Radius="8" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="FeatureCard" TargetType="Border" BasedOn="{StaticResource Card}">
+                <Setter Property="Padding" Value="14" />
+            </Style>
+
+            <Style x:Key="Chip" TargetType="Border">
+                <Setter Property="Background" Value="#FFF5D6" />
+                <Setter Property="Padding" Value="8,4" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="20" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ====== NUEVO: estilo que te falta para los toggles tipo chip ====== -->
+            <!-- Si tus XAML aplican ChipToggle a <Border>, esto lo cubre.
+           Si lo aplican a otro control, dime cuál y ajusto el TargetType. -->
+            <Style x:Key="ChipToggle" TargetType="Border" BasedOn="{StaticResource Chip}">
+                <Setter Property="Background" Value="#F3F4F6" />
+                <Setter Property="Padding" Value="10,6" />
+                <Setter Property="Opacity" Value="1" />
+                <Style.Triggers>
+                    <!-- Usa el estado IsEnabled como “apagado/encendido” visual simple -->
+                    <Trigger TargetType="Border" Property="IsEnabled" Value="True">
+                        <Setter Property="Background" Value="{StaticResource ColPrimarySoft}" />
+                    </Trigger>
+                    <Trigger TargetType="Border" Property="IsEnabled" Value="False">
+                        <Setter Property="Background" Value="#F3F4F6" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- ======================= Botones temáticos ======================= -->
+            <Style x:Key="BtnFilled" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColPrimary}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="Padding" Value="18,0" />
+            </Style>
+
+            <Style x:Key="BtnInfo" TargetType="Button" BasedOn="{StaticResource BtnFilled}">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColInfo}" />
+            </Style>
+
+            <Style x:Key="BtnNeutral" TargetType="Button" BasedOn="{StaticResource BtnFilled}">
+                <Setter Property="BackgroundColor" Value="#F3F4F6" />
+                <Setter Property="TextColor" Value="#4B5563" />
+            </Style>
+
+            <!-- ====== NUEVO: alias para lo que piden como BtnPrimary ====== -->
+            <Style x:Key="BtnPrimary" TargetType="Button" BasedOn="{StaticResource BtnFilled}" />
+
+            <!-- ======================= Otros ======================= -->
+            <Style TargetType="ProgressBar">
+                <Setter Property="ProgressColor" Value="{StaticResource ColPrimary}" />
+                <Setter Property="BackgroundColor" Value="#E9E9EF" />
+                <Setter Property="HeightRequest" Value="8" />
+            </Style>
+
+            <Style TargetType="ContentPage">
+                <!-- usa ColPage (alias) para que todo compile aunque
+             se refieran a uno u otro nombre -->
+                <Setter Property="BackgroundColor" Value="{StaticResource ColPage}" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

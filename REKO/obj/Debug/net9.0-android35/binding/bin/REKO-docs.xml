@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<api api-source="java-source-utils">
+  <javadoc-metadata>
+    <link/>
+  </javadoc-metadata>
+  <package jni-name="com/saes/reko" name="com.saes.reko">
+    <class jni-signature="Lcom/saes/reko/BlockNotificationService;" name="BlockNotificationService">
+      <method jni-return="V" jni-signature="(L.*StatusBarNotification;)V" name="onNotificationPosted" return="void">
+        <parameter jni-type="L.*StatusBarNotification;" name="sbn" type=".*StatusBarNotification"/>
+      </method>
+      <method jni-return="V" jni-signature="(Ljava/lang/String;)V" name="showBlockedAppNotification" return="void">
+        <parameter jni-type="Ljava/lang/String;" name="appName" type="java.lang.String"/>
+      </method>
+    </class>
+    <class jni-signature="Lcom/saes/reko/FocusMonitorService;" name="FocusMonitorService">
+      <method jni-return="L.*IBinder;" jni-signature="(L.*Intent;)L.*IBinder;" name="onBind" return=".*IBinder">
+        <parameter jni-type="L.*Intent;" name="intent" type=".*Intent"/>
+      </method>
+      <method jni-return="I" jni-signature="(L.*Intent;II)I" name="onStartCommand" return="int">
+        <parameter jni-type="L.*Intent;" name="intent" type=".*Intent"/>
+        <parameter jni-type="I" name="flags" type="int"/>
+        <parameter jni-type="I" name="startId" type="int"/>
+      </method>
+      <method jni-return="Ljava/lang/String;" jni-signature="(Ljava/lang/String;)Ljava/lang/String;" name="packageToAppName" return="java.lang.String">
+        <parameter jni-type="Ljava/lang/String;" name="pkg" type="java.lang.String"/>
+      </method>
+    </class>
+  </package>
+</api>

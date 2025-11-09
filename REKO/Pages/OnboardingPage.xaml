@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.OnboardingPage"
+             BackgroundColor="{StaticResource PageBgColor}"
+             Title="Bienvenido">
+
+    <Grid Padding="24" RowDefinitions="Auto,*,Auto">
+        <!-- Encabezado -->
+        <Label Text="Bienvenido a REKO"
+               Style="{StaticResource TitleLG}"
+               TextColor="{StaticResource ColPrimaryDark}" />
+
+        <!-- Slides -->
+        <Grid Grid.Row="1" RowDefinitions="*,Auto" >
+            <CarouselView x:Name="CvSlides"
+                          ItemsSource="{Binding Slides}"
+                          Position="0"
+                          IsSwipeEnabled="True"
+                          IsScrollAnimated="True"
+                          IndicatorView="Indicators"
+                          VerticalOptions="Fill"
+                          HorizontalOptions="Fill"
+                          Margin="0,12"
+                          PositionChanged="CvSlides_PositionChanged">
+                <CarouselView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal"
+                                       SnapPointsType="None"
+                                       SnapPointsAlignment="Center" />
+                </CarouselView.ItemsLayout>
+
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid RowDefinitions="Auto,Auto,Auto"
+                              Padding="10"
+                              RowSpacing="10">
+                            <!-- Imagen/Ilustración (limitada de tamaño) -->
+                            <Border Grid.Row="0"
+                                    StrokeThickness="0"
+                                    Background="{StaticResource ColPrimarySoft}"
+                                    Padding="16"
+                                    StrokeShape="RoundRectangle 24">
+                                <Image Source="{Binding Image}"
+                                       Aspect="AspectFit"
+                                       HeightRequest="260"
+                                       MaximumHeightRequest="300" />
+                            </Border>
+
+                            <!-- Título -->
+                            <Label Grid.Row="1"
+                                   Text="{Binding Title}"
+                                   Style="{StaticResource TitleMD}"
+                                   TextColor="{StaticResource ColPrimaryDark}" />
+
+                            <!-- Descripción -->
+                            <Label Grid.Row="2"
+                                   Text="{Binding Description}"
+                                   TextColor="{StaticResource TextMuted}"
+                                   FontSize="14" />
+                        </Grid>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+
+            <!-- Indicadores en su propia fila -->
+            <IndicatorView x:Name="Indicators"
+                           Grid.Row="1"
+                           HorizontalOptions="Center"
+                           VerticalOptions="End"
+                           Margin="0,6,0,0"
+                           IndicatorColor="#D1C9FF"
+                           SelectedIndicatorColor="#7B61FF" />
+        </Grid>
+
+        <!-- Botonera inferior -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Button x:Name="BtnNext"
+                    Grid.Column="1"
+                    Text="Siguiente"
+                    Clicked="BtnNext_Clicked"
+                    Style="{StaticResource BtnFilled}"
+                    BackgroundColor="{StaticResource ColPrimary}" />
+        </Grid>
+    </Grid>
+</ContentPage>

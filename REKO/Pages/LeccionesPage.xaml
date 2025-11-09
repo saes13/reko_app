@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.LeccionesPage"
+             Title="Lecciones"
+             BackgroundColor="#F9F9FF">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label x:Name="LblCategoria" 
+                   Text="Categoría" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="#4B2C75"/>
+
+            <!-- Lista de lecciones de la categoría -->
+            <CollectionView x:Name="LeccionesCollection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="15" BackgroundColor="{StaticResource ColCardBackground}" Padding="15" Margin="0,0,0,10">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLeccionTapped"/>
+                            </Frame.GestureRecognizers>
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding Titulo}" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="{Binding Descripcion}" FontSize="12" TextColor="#6B7280"/>
+                                <Label Text="{Binding Duracion}" FontSize="12" TextColor="#6B7280"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Bottom Nav con FAB central -->
+            <Grid Grid.Row="2" HeightRequest="72" BackgroundColor="{StaticResource ColCard}" ColumnDefinitions="*,Auto,*">
+                <Grid.Shadow>
+                    <Shadow Brush="#1A000000" Offset="0,-2" Radius="10" />
+                </Grid.Shadow>
+
+                <!-- Izquierda -->
+                <HorizontalStackLayout Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" Spacing="24">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Image Source="home_icon.png" HeightRequest="22" WidthRequest="22">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHomeIconTapped" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label Text="Inicio" FontSize="11" TextColor="{StaticResource ColPrimary}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Image Source="time.png" HeightRequest="22" WidthRequest="22">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label Text="Enfocar" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <!-- FAB -->
+                <Grid Grid.Column="1" WidthRequest="56" HeightRequest="56" VerticalOptions="Center">
+                    <Border Background="{StaticResource ColFab}" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="28" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                        </Border.GestureRecognizers>
+                        <Image Source="energy.png" HeightRequest="25" WidthRequest="25" Margin="15"/>
+                    </Border>
+                </Grid>
+
+                <!-- Derecha -->
+                <HorizontalStackLayout Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" Spacing="24">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Image Source="heart.png" HeightRequest="22" WidthRequest="22">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label Text="Descansos" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Image Source="user.png" HeightRequest="22" WidthRequest="22">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label Text="Perfil" FontSize="11" TextColor="{StaticResource ColMuted}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

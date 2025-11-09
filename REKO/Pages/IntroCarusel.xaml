@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.IntroCarusel">
+
+    <Grid>
+        <CarouselView x:Name="MainCarousel"
+                      ItemsSource="{Binding Items}"
+                      Loop="False"
+                      PeekAreaInsets="0"
+                      VerticalOptions="Fill"
+                      HorizontalOptions="Fill"
+                      CurrentItemChanged="MainCarousel_CurrentItemChanged">
+
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Cada slide ocupa toda la pantalla -->
+                    <Grid BackgroundColor="{Binding BackgroundColor}">
+
+                        <!-- Contenido principal centrado -->
+                        <Frame BackgroundColor="Transparent"
+                               HasShadow="False"
+                               Padding="30"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center">
+
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" 
+                                  WidthRequest="300">
+
+                                <!-- Imagen -->
+                                <Image Grid.Row="0"
+                                       Source="{Binding Image}"
+                                       HeightRequest="250"
+                                       WidthRequest="250"
+                                       HorizontalOptions="Center"
+                                       Aspect="AspectFit"/>
+
+                                <!-- Título -->
+                                <Label Grid.Row="1"
+                                       Text="{Binding Title}"
+                                       FontSize="24"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap"
+                                       Margin="0,20,0,0"/>
+
+                                <Label Grid.Row="2"
+                                       Text="{Binding SubTitle}"
+                                       FontSize="20"
+                                       TextColor="White"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap"
+                                       Margin="0,0,0,20"/>
+
+                                <!-- Descripción -->
+                                <Label Grid.Row="3"
+                                       Text="{Binding Description}"
+                                       FontSize="12"
+                                       TextColor="White"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap"/>
+
+                                <!-- Botón Comenzar - SOLO EN ÚLTIMO SLIDE -->
+                                <Button Grid.Row="4"
+                                        Text="Comenzar →"
+                                        BackgroundColor="White"
+                                        TextColor="{Binding BackgroundColor}"
+                                        FontAttributes="Bold"
+                                        CornerRadius="25"
+                                        HeightRequest="50"
+                                        WidthRequest="200"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        Margin="0,30,0,0"
+                                        Clicked="OnComenzarClicked"
+                                        IsVisible="{Binding IsLastItem}"/>
+
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <!-- Flecha derecha para navegar -->
+        <Button x:Name="NextButton"
+                Text="→"
+                FontSize="24"
+                BackgroundColor="White"
+                TextColor="{StaticResource ColPrimary}"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                Margin="0,0,30,0"
+                WidthRequest="50"
+                HeightRequest="50"
+                CornerRadius="25"
+                Clicked="OnNextClicked"/>
+
+        <!-- Flecha izquierda para navegar -->
+        <Button x:Name="PrevButton"
+                Text="←"
+                FontSize="24"
+                BackgroundColor="White"
+                TextColor="{StaticResource ColPrimary}"
+                HorizontalOptions="Start"
+                VerticalOptions="Center"
+                Margin="30,0,0,0"
+                WidthRequest="50"
+                HeightRequest="50"
+                CornerRadius="25"
+                Clicked="OnPrevClicked"
+                IsVisible="False"/>
+
+        <!-- Indicadores de posición -->
+        <IndicatorView x:Name="CarouselIndicator"
+                       IndicatorColor="White"
+                       SelectedIndicatorColor="Black"
+                       HorizontalOptions="Center"
+                       VerticalOptions="End"
+                       Margin="0,0,0,30"
+                       IndicatorsShape="Circle"/>
+
+    </Grid>
+</ContentPage>

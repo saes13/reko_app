@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.FinalQuizPage"
+             BackgroundColor="#EBB700">
+
+    <Grid>
+        <!-- Fila para la imagen que ocupa toda la pantalla -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="2*" />
+        </Grid.RowDefinitions>
+
+        <!-- Contenido de la parte superior -->
+        <Grid Grid.Row="0">
+            <VerticalStackLayout VerticalOptions="Center" 
+                               HorizontalOptions="Center"
+                               Spacing="5">
+                <Label Text="¡Todo listo!"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource ColPrimary}"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Comencemos"
+                       FontSize="26"
+                       TextColor="{StaticResource ColPrimary}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Border inferior -->
+        <Border Grid.Row="1"
+                StrokeThickness="0"
+                BackgroundColor="#199399"
+                StrokeShape="RoundRectangle 200,200,0,0">
+        </Border>
+
+        <!-- Imagen superpuesta que cruza ambas filas -->
+        <Image Source="reko006.png"
+               Grid.RowSpan="2"
+               Aspect="AspectFit"
+               VerticalOptions="End"
+               HorizontalOptions="Center"
+               HeightRequest="500"
+               WidthRequest="500"
+               Margin="0,0,0,0"/>
+
+    </Grid>
+</ContentPage>

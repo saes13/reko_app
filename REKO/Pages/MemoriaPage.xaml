@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.MemoriaPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- TODO dentro del ScrollView -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="16">
+
+                <Label x:Name="LblEstado"
+                       Text="Encuentra las parejas"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Stats -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                    <Border Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Tiempo" Style="{StaticResource TitleXS}" />
+                            <Label x:Name="LblTiempo" Text="00:00" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Parejas" Style="{StaticResource TitleXS}" />
+                            <Label>
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span x:Name="LblParesEncontradas" Text="0" />
+                                        <Span Text="/" />
+                                        <Span x:Name="LblTotalPares" Text="0" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Intentos" Style="{StaticResource TitleXS}" />
+                            <Label x:Name="LblIntentos" Text="0" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- TABLERO -->
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCard}">
+                    <Grid x:Name="GridCartas"
+                          RowSpacing="10"
+                          ColumnSpacing="10"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center"
+                          WidthRequest="320"
+                          HeightRequest="360">
+                    </Grid>
+                </Border>
+
+                <!-- Acciones -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" 
+                            Text="Reiniciar"
+                            Style="{StaticResource BtnFilled}"
+                            CornerRadius="20"
+                            HorizontalOptions="Fill"
+                            Margin="20,0,0,0"
+                            Clicked="OnReiniciarJuego" />
+
+                    <Button Grid.Column="1"
+                            x:Name="BtnPausarReanudar"
+                            Text="Pausar"
+                            Style="{StaticResource BtnNeutral}"
+                            CornerRadius="20"
+                            HorizontalOptions="Fill"
+                            Margin="0,0,20,0"
+                            BorderColor="{StaticResource ColPrimary}"
+                            Clicked="OnPausarReanudar" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Overlay de resultados (inicialmente oculto) -->
+        <Grid x:Name="OverlayResultados"
+              RowDefinitions="2*,*"
+              VerticalOptions="Fill"
+              HorizontalOptions="Fill"
+              IsVisible="False"
+              BackgroundColor="White">
+
+            <Border Grid.Row="0"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    WidthRequest="320"
+                    HeightRequest="920">
+
+                <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+
+                    <!-- Título -->
+                    <Label Text="¡Buen trabajo!"
+                           TextColor="{StaticResource ColPrimary}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" 
+                           Margin="0,35,0,20"/>
+
+                    <!-- Estadísticas en minicards -->
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" 
+                          ColumnSpacing="12" RowSpacing="12">
+
+                        <!-- Tiempo -->
+                        <Border Style="{StaticResource MiniCard}" Margin="0,0,0,15"
+                                Grid.Column="0" Grid.Row="0" Background="{StaticResource ColCardBackground}">
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="Tiempo"
+                                       FontSize="12"
+                                       TextColor="{StaticResource ColMuted}"
+                                       HorizontalOptions="Center" />
+                                <Label x:Name="LblResultadoTiempo"
+                                               Text="00:20"
+                                               FontSize="14"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource ColPrimaryDark}"
+                                               HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Parejas -->
+                        <Border Style="{StaticResource MiniCard}" Margin="0,0,0,15"
+                        Grid.Column="1" Grid.Row="0" Background="{StaticResource ColCardBackground}">
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="Parejas"
+                                       FontSize="12"
+                                       TextColor="{StaticResource ColMuted}"
+                                       HorizontalOptions="Center" />
+                                <Label x:Name="LblResultadoParejas"
+                                       Text="8/8"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource ColPrimaryDark}"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Intentos -->
+                        <Border Style="{StaticResource MiniCard}" Margin="0,0,0,15"
+                                Grid.Column="2" Grid.Row="0" Background="{StaticResource ColCardBackground}">
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="Intentos"
+                                       FontSize="12"
+                                       TextColor="{StaticResource ColMuted}"
+                                       HorizontalOptions="Center" />
+                                <Label x:Name="LblResultadoIntentos"
+                                       Text="12"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource ColPrimaryDark}"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Botones de acción -->
+                    <VerticalStackLayout Spacing="12">
+                        <Button Text="Volver a jugar"
+                                Style="{StaticResource BtnFilled}"
+                                BackgroundColor="{StaticResource ColPrimary}"
+                                CornerRadius="20"
+                                HeightRequest="35"
+                                Clicked="OnVolverAJugar" />
+
+                        <Button Text="Jugar otro minijuego"
+                                BorderColor="{StaticResource ColPrimary}"
+                                Background="{StaticResource ColCardBackground}"
+                                TextColor="{StaticResource ColPrimary}"
+                                CornerRadius="20"
+                                HeightRequest="35"
+                                Clicked="OnJugarOtroMinijuego" />
+
+                        <Button Text="Volver a inicio"
+                                BorderColor="{StaticResource ColPrimary}"
+                                Background="{StaticResource ColCardBackground}"
+                                TextColor="{StaticResource ColPrimary}"
+                                CornerRadius="20"
+                                HeightRequest="35"
+                                Clicked="OnVolverAInicio" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            
+
+            <Grid Grid.Row="1">
+                <AbsoluteLayout VerticalOptions="Fill" HorizontalOptions="Fill">
+                    <Border BackgroundColor="{StaticResource ColSecundary}"
+                            StrokeShape="RoundRectangle 500,500,0,0"
+                            HeightRequest="500"
+                            AbsoluteLayout.LayoutFlags="WidthProportional,YProportional"
+                            AbsoluteLayout.LayoutBounds="0,1,1,120"
+                            VerticalOptions="End"
+                            Margin="0,0,0,0"/>
+
+                    <Image Source="reko008.png" 
+                           HeightRequest="575"
+                           AbsoluteLayout.LayoutFlags="PositionProportional"
+                           AbsoluteLayout.LayoutBounds="0.5,0.5,-1,-1"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+                </AbsoluteLayout>
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

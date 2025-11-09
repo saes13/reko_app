@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.Pages.IntroPage"
+             BackgroundColor="#8E2F87"
+             NavigationPage.HasNavigationBar="False">
+
+    <!-- Recursos globales (botón bonito) -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#7B61FF"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="HeightRequest" Value="50"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <!-- Fondo tenue -->
+        <Image Source="bg1.png"
+               Aspect="AspectFill"
+               Opacity="0.25"/>
+
+        <!-- Contenido central -->
+        <VerticalStackLayout VerticalOptions="Center" 
+                             HorizontalOptions="Center" 
+                             Spacing="25">
+            <Image Source="icono.png"
+                   HeightRequest="50"
+                   x:Name="LblNombre"/>
+            <Label Text="TU VERSIÓN MÁS PRODUCTIVA"
+                   FontSize="16"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   x:Name="LblEslogan"
+                   Opacity="0"/>
+            <ProgressBar x:Name="BarraProgreso"
+                         Progress="0"
+                         ProgressColor="#ebb700"
+                         HeightRequest="6"
+                         ScaleY="2"
+                         VerticalOptions="End"
+                         Margin="40,0,40,25"
+                         BackgroundColor="#DCDCD0"/>
+            <Image Source="reko001.png"
+                   Aspect="AspectFill"
+                   Opacity="0"
+                   x:Name="LogoImage"/>
+        </VerticalStackLayout>
+
+        <!-- ==== POPUP BONITO PERSONALIZADO ==== -->
+        <Grid x:Name="PermissionsPopup"
+              BackgroundColor="#CC000000"
+              IsVisible="False"
+              VerticalOptions="FillAndExpand"
+              HorizontalOptions="FillAndExpand">
+
+            <Frame BackgroundColor="#8E2F87"
+                   CornerRadius="20"
+                   Padding="30"
+                   HasShadow="True"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   MaximumWidthRequest="320">
+
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="⚠️ Permisos requeridos"
+                           FontSize="22"
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label x:Name="PopupMessageLabel"
+                           TextColor="White"
+                           FontSize="16"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap"/>
+
+                    <Button Text="Ir a permisos"
+                            BackgroundColor="#7B61FF"
+                            TextColor="White"
+                            CornerRadius="12"
+                            FontSize="16"
+                            HeightRequest="50"
+                            Clicked="OnIrAPermisosClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>

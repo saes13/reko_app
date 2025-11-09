@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.TriviaIntroPage"
+             BackgroundColor="White">
+
+
+    <Grid RowDefinitions="Auto, Auto">
+        <ScrollView>
+            <VerticalStackLayout>
+                <Label Text="Hora de poner a prueba tu mente!"
+                    VerticalOptions="Center"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Margin="50,0,50,0"/>
+
+                <Label Text="Minijuego de cultura general"
+                    FontSize="16"
+                    HorizontalOptions="Center"
+                    Margin="0,0,0,20"/>
+
+                <Label Text="Respondé las preguntas antes que se acabe el tiempo."
+                    FontSize="13"
+                    HorizontalTextAlignment="Center"
+                    HorizontalOptions="Center"
+                    Margin="75,0,75,0"/>
+
+                <Image Source="reko004.png"
+                    HeightRequest="400"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,0,0,15"/>
+
+                <Button Text="Comenzar"
+                     CornerRadius="30"
+                     HeightRequest="50"
+                     VerticalOptions="Fill"
+                     TextColor="White"
+                     BackgroundColor="{StaticResource ColPrimary}"
+                     Margin="20,0,20,30"
+                     Clicked="Comenzarjuego"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+
+        <!-- FOOTER NAVBAR -->
+        <Grid Grid.Row="2" 
+       VerticalOptions="End"
+     HeightRequest="80" 
+     BackgroundColor="{StaticResource ColPrimary}"
+     Padding="0,8,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Inicio -->
+            <VerticalStackLayout Grid.Column="0" 
+           HorizontalOptions="Center" 
+           VerticalOptions="Center" 
+           Spacing="4">
+                <Image Source="home.png" 
+          HeightRequest="50" 
+          WidthRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeIconTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Enfocar -->
+            <VerticalStackLayout Grid.Column="1" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" 
+                   Spacing="4">
+                <Image Source="reloj.png" 
+          HeightRequest="50" 
+          WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Botón Central -->
+            <Border Grid.Column="2"
+       WidthRequest="75"
+       HeightRequest="75"
+       VerticalOptions="Start"
+                    Stroke="Transparent"
+                    StrokeThickness="0">
+                <Image Source="plus_icon.png" 
+          HeightRequest="62" 
+          WidthRequest="62" 
+          HorizontalOptions="Center"
+          VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Descansos -->
+            <VerticalStackLayout Grid.Column="3" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" 
+                   Spacing="4">
+                <Image Source="libro.png" 
+          HeightRequest="50" 
+          WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Perfil -->
+            <VerticalStackLayout Grid.Column="4" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" 
+                   Spacing="4">
+                <Image Source="perfil.png" 
+          HeightRequest="50" 
+          WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

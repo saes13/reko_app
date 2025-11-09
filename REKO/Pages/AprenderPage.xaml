@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.AprenderPage"
+             Title="Aprender"
+             BackgroundColor="{StaticResource ColSurface}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- Encabezado (gradiente) -->
+                
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColSecundarySoft}">
+                    <Grid RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="La lección de hoy"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="Black"/>
+                            <Label x:Name="leccionDelDiaHeader"
+                                Text="Comprender la dopamina y la concentración"
+                                FontSize="12"
+                                TextColor="Black"/>
+                        </VerticalStackLayout>
+                        <!--<HorizontalStackLayout Grid.Row="1">
+                            <Image Source="diamond.png" WidthRequest="30" HeightRequest="30" Margin="0,0,10,0"/>
+                            <Label x:Name="LblExperiencia" Text="+ 10 XP para completar" HorizontalOptions="Center" FontSize="14" TextColor="Black" Margin="0,5,0,0"/>
+                        </HorizontalStackLayout>-->
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColSecundarySoft}" HeightRequest="255">
+                    <Grid RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                        <VerticalStackLayout>
+                            <Border Style="{StaticResource Card}" Background="{StaticResource ColSecundary}" HeightRequest="50">
+                                <Image Source="puzzle_icon.png" HorizontalOptions="Center"/>
+                            </Border>
+                            <Grid>
+                                <VerticalStackLayout Spacing="6">
+                                    <Label x:Name="TitleLeccionDelDia"
+                                           Text="Cómo afecta la dopamina en tu concentración" 
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="Black"
+                                           Margin="0,10,0,0"/>
+                                    
+                                    <Label x:Name="ContenidoLeccionDelDia" 
+                                           Text="La dopamina es un neurotransmisor que desempeña un papel fundamental en el comportamiento motivado por la recompensa. Las apps sociales suelen dispararla generando patrones adictivos."/>
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto">
+                                <HorizontalStackLayout Margin="0,10,0,0">
+                                    <Image Source="circular_clock.png" 
+                                           Grid.Column="0" 
+                                           WidthRequest="18" 
+                                           HeightRequest="18" 
+                                           Margin="0,0,10,0"/>
+
+                                    <Button x:Name="BtnIniciarLeccion"
+                                            Text="Iniciar lección"
+                                            TextColor="White"
+                                            Background="{StaticResource ColPrimary}"
+                                            CornerRadius="20"
+                                            HeightRequest="35"
+                                            WidthRequest="150"
+                                            Grid.Column="1"
+                                            Clicked="OnIniciarLeccionClicked"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+                
+
+                <!-- Categorías -->
+                <Label Text="Categorías"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       Margin="0,5,0,10"/>
+
+                <Label Text="Aprendé a enfocarte desde adentro. Lecciones breves para entender tu mente, regular tus hábitos y encontrar tu equilibrio día a día."
+                       FontSize="12"
+                       Margin="0,0,0,5"/>
+                
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+
+                    <Border Grid.Row="0" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategoriaEnfoqueTapped" CommandParameter="Enfocar"/>
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="18">
+                            <Image Source="bulbo.png" HeightRequest="30"/>
+                            <VerticalStackLayout>
+                                <Label Text="Enfocar" Style="{StaticResource TitleXS}"/>
+                                <Label x:Name="numLeccionesEnfoque" Text="5 lecciones" FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategoriaDopaminaTapped" CommandParameter="Dopamina"/>
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="18">
+                            <Image Source="ritmo_cardiaco.png" HeightRequest="30"/>
+                            <VerticalStackLayout>
+                                <Label Text="Dopamina" Style="{StaticResource TitleXS}"/>
+                                <Label x:Name="numLeccionesDopamina" Text="3 lecciones" FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategoriaBienestarTapped" CommandParameter="Bienestar"/>
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="18">
+                            <Image Source="espiritual.png" HeightRequest="30"/>
+                            <VerticalStackLayout>
+                                <Label Text="Bienestar" Style="{StaticResource TitleXS}"/>
+                                <Label x:Name="numLeccionesBienestar" Text="4 lecciones" FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="3" Style="{StaticResource MiniCard}" Background="{StaticResource ColCardBackground}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategoriaProductividadTapped" CommandParameter="Productividad"/>
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="18">
+                            <Image Source="productivity.png" HeightRequest="30"/>
+                            <VerticalStackLayout>
+                                <Label Text="Productividad" Style="{StaticResource TitleXS}"/>
+                                <Label x:Name="numLeccionesProductividad" Text="8 lecciones" FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- Artículos destacados -->
+                <Label Text="Artículos destacados"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       Margin="0,5,0,10"/>
+
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColSecundarySoft}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Source="brain3.png" HeightRequest="75" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="La ciencia de la formación de hábitos" 
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   Margin="0,0,0,5"/>
+                            <Label Text="Aprendé cómo se forman los hábitos y cómo crear otros mejores. 
+                                   5 min"
+                                   FontSize="12" TextColor="Black"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColSecundarySoft}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Source="brain3.png" HeightRequest="75" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Minimalismo digital" 
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   Margin="0,0,0,5"/>
+                            <Label Text="Estrategias para reducir el desorden digital y mejorar la concentración. 
+                                   7 min"
+                                   FontSize="12" TextColor="Black"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- ¿Sabías? -->
+                <!--<Border Style="{StaticResource Card}" Background="{StaticResource ColWarningSoft}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalOptions="Center">
+                        <Image Source="info_icon.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label x:Name="TipsDelDia"
+                               Grid.Column="1"
+                               Text="La persona promedio revisa su teléfono 58 veces al día. Establecer horarios de concentración puede reducir esto hasta en 70%."
+                               FontSize="12"
+                               TextColor="{StaticResource ColWarningDark}"/>
+                    </Grid>
+                </Border>-->
+
+                <!-- La lección de hoy -->
+                <!--<Label Text="La lección de hoy"
+                       Style="{StaticResource TitleMD}"
+                       TextColor="{StaticResource ColPrimaryDark}"/>
+
+                <Border Style="{StaticResource Card}" Background="{StaticResource ColCard}" Padding="0">
+                    <VerticalStackLayout Spacing="0">
+
+                        --><!-- Cabecera con gradiente --><!--
+                        <Border Padding="0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="{StaticResource ColPrimary}" Offset="0.0"/>
+                                    <GradientStop Color="{StaticResource ColPrimaryDark}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Grid HeightRequest="80">
+                                <Label x:Name="TitleLeccionDelDia"
+                                       Text="Entendiendo la dopamina"
+                                       TextColor="White"
+                                       Style="{StaticResource TitleSM}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <VerticalStackLayout Padding="15" Spacing="6">
+                            <Label x:Name="subTitleLeccionDelDia"
+                                   Text="Cómo afecta la dopamina a tu concentración"
+                                   Style="{StaticResource TitleXS}"/>
+                            <Label x:Name="ContenidoLeccionDelDia"
+                                   Text="La dopamina es un neurotransmisor que desempeña un papel fundamental en el comportamiento motivado por la recompensa. Las apps sociales suelen dispararla generando patrones adictivos."
+                                   FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            <Label x:Name="Duration" Text="⏱ 8 min" FontSize="12" TextColor="{StaticResource ColMuted}"/>
+                            <Button x:Name="BtnIniciarLeccion"
+                                    Text="Iniciar lección"
+                                    Style="{StaticResource BtnPrimary}"
+                                    IsEnabled="False"
+                                    Clicked="OnIniciarLeccionClicked"/>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>-->
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Nav con FAB central -->
+        <Grid Grid.Row="2" 
+      HeightRequest="80" 
+      BackgroundColor="{StaticResource ColPrimary}"
+      Padding="0,8,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Inicio -->
+            <VerticalStackLayout Grid.Column="0" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" 
+                        Spacing="4">
+                <Image Source="home.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeIconTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Enfocar -->
+            <VerticalStackLayout Grid.Column="1" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center" 
+                                Spacing="4">
+                <Image Source="reloj.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Botón Central -->
+            <Border Grid.Column="2"
+                    WidthRequest="75"
+                    HeightRequest="75"
+                    VerticalOptions="Start"
+                    Stroke="Transparent"
+                    StrokeThickness="0">
+                <Image Source="plus_icon.png" 
+                       HeightRequest="62" 
+                       WidthRequest="62" 
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Descansos -->
+            <VerticalStackLayout Grid.Column="3" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center" 
+                                Spacing="4">
+                <Image Source="libro.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Perfil -->
+            <VerticalStackLayout Grid.Column="4" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center" 
+                                Spacing="4">
+                <Image Source="perfil.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools"
+          package="com.saes.reko">
+
+  <!-- Permisos esenciales -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+  <!-- Permisos para monitoreo de apps -->
+  <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+                   tools:ignore="ProtectedPermissions" />
+  <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+  <!-- Permisos para servicios en primer plano -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"
+                   tools:ignore="ProtectedPermissions" />
+
+  <!-- Permisos para notificaciones -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+
+  <application
+      android:allowBackup="true"
+      android:icon="@mipmap/appicon"
+      android:label="REKO"
+      android:theme="@style/AppTheme"
+      android:supportsRtl="true">
+
+    <!-- Actividad principal -->
+    <activity android:name="com.saes.reko.MainActivity"
+              android:exported="true"
+              android:theme="@style/AppTheme">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+
+    <!--<activity
+            android:name=".IntervencionOverlayActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:enabled="true" />-->
+
+    <!-- Receiver de desbloqueo -->
+    <receiver android:name="com.saes.reko.ScreenReceiver"
+              android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.USER_PRESENT" />
+        <action android:name="android.intent.action.SCREEN_ON" />
+        <action android:name="android.intent.action.SCREEN_OFF" />
+      </intent-filter>
+    </receiver>
+
+    <!-- Servicio de Firebase -->
+    <service android:name="com.google.firebase.messaging.FirebaseMessagingService"
+             android:exported="false">
+      <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+      </intent-filter>
+    </service>
+
+    <!-- Servicio para bloquear notificaciones -->
+    <service
+        android:name="com.saes.reko.BlockNotificationService"
+        android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+        android:exported="true"
+        android:enabled="true">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+
+    <!-- Servicio de monitoreo de aplicaciones -->
+    <service
+        android:name="com.saes.reko.FocusMonitorService"
+        android:enabled="true"
+        android:exported="true"
+        android:foregroundServiceType="specialUse">
+      <!-- NO usar intent-filter para servicios que se inician explícitamente -->
+    </service>
+
+    <service android:name="crc64a0a6e5b1a5a5b5a5.OverlayService" android:exported="false" />
+
+    <!-- Actividad de autenticación -->
+    <activity android:name="microsoft.maui.authentication.WebAuthenticatorCallbackActivity"
+              android:exported="true">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="com.googleusercontent.apps.851892678254-vbv1i663tk2lh9fkr9dm953uso3r9vqr.apps.googleusercontent.com"
+              android:host="oauth2redirect" />
+      </intent-filter>
+    </activity>
+
+    <activity android:name=".IntervencionOverlayActivity"
+          android:theme="@android:style/Theme.Translucent.NoTitleBar"
+          android:launchMode="singleTask"
+          android:excludeFromRecents="true" />
+
+    <!-- Canal de notificación para el servicio -->
+    <meta-data android:name="firebase_messaging_auto_init_enabled"
+               android:value="false" />
+
+  </application>
+</manifest>

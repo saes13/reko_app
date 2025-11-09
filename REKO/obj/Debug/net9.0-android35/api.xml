@@ -1,0 +1,13 @@
+<api api-source="JavaTypeSystem">
+  <package name="com.saes.reko" jni-name="com/saes/reko">
+    <class abstract="false" deprecated="not deprecated" extends="android.service.notification.NotificationListenerService" extends-generic-aware="android.service.notification.NotificationListenerService" jni-extends="Landroid/service/notification/NotificationListenerService;" final="false" name="BlockNotificationService" static="false" visibility="public" jni-signature="Lcom/saes/reko/BlockNotificationService;">
+      <constructor deprecated="not deprecated" final="false" name="BlockNotificationService" jni-signature="()V" bridge="false" static="false" type="com.saes.reko.BlockNotificationService" synthetic="false" visibility="public" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="android.app.Service" extends-generic-aware="android.app.Service" jni-extends="Landroid/app/Service;" final="false" name="FocusMonitorService" static="false" visibility="public" jni-signature="Lcom/saes/reko/FocusMonitorService;">
+      <constructor deprecated="not deprecated" final="false" name="FocusMonitorService" jni-signature="()V" bridge="false" static="false" type="com.saes.reko.FocusMonitorService" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="onBind" jni-signature="(Landroid/content/Intent;)Landroid/os/IBinder;" bridge="false" native="false" return="android.os.IBinder" jni-return="Landroid/os/IBinder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="android.content.Intent" jni-type="Landroid/content/Intent;" />
+      </method>
+    </class>
+  </package>
+</api>

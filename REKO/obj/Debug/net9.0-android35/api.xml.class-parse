@@ -1,0 +1,130 @@
+<api
+  api-source="class-parse">
+  <package
+    name="com.saes.reko"
+    jni-name="com/saes/reko">
+    <class
+      abstract="false"
+      deprecated="not deprecated"
+      jni-extends="Landroid/service/notification/NotificationListenerService;"
+      extends="android.service.notification.NotificationListenerService"
+      extends-generic-aware="android.service.notification.NotificationListenerService"
+      final="false"
+      name="BlockNotificationService"
+      jni-signature="Lcom/saes/reko/BlockNotificationService;"
+      source-file-name="BlockNotificationService.java"
+      static="false"
+      visibility="public">
+      <constructor
+        deprecated="not deprecated"
+        final="false"
+        name="BlockNotificationService"
+        static="false"
+        visibility="public"
+        bridge="false"
+        synthetic="false"
+        jni-signature="()V" />
+      <method
+        abstract="false"
+        deprecated="not deprecated"
+        final="false"
+        name="onNotificationPosted"
+        native="false"
+        return="void"
+        jni-return="V"
+        static="false"
+        synchronized="false"
+        visibility="public"
+        bridge="false"
+        synthetic="false"
+        jni-signature="(Landroid/service/notification/StatusBarNotification;)V">
+        <parameter
+          name="p0"
+          type="android.service.notification.StatusBarNotification"
+          jni-type="Landroid/service/notification/StatusBarNotification;" />
+      </method>
+    </class>
+    <class
+      abstract="false"
+      deprecated="not deprecated"
+      jni-extends="Landroid/app/Service;"
+      extends="android.app.Service"
+      extends-generic-aware="android.app.Service"
+      final="false"
+      name="FocusMonitorService"
+      jni-signature="Lcom/saes/reko/FocusMonitorService;"
+      source-file-name="FocusMonitorService.java"
+      static="false"
+      visibility="public">
+      <constructor
+        deprecated="not deprecated"
+        final="false"
+        name="FocusMonitorService"
+        static="false"
+        visibility="public"
+        bridge="false"
+        synthetic="false"
+        jni-signature="()V" />
+      <method
+        abstract="false"
+        deprecated="not deprecated"
+        final="false"
+        name="onBind"
+        native="false"
+        return="android.os.IBinder"
+        jni-return="Landroid/os/IBinder;"
+        static="false"
+        synchronized="false"
+        visibility="public"
+        bridge="false"
+        synthetic="false"
+        jni-signature="(Landroid/content/Intent;)Landroid/os/IBinder;">
+        <parameter
+          name="p0"
+          type="android.content.Intent"
+          jni-type="Landroid/content/Intent;" />
+      </method>
+      <method
+        abstract="false"
+        deprecated="not deprecated"
+        final="false"
+        name="onDestroy"
+        native="false"
+        return="void"
+        jni-return="V"
+        static="false"
+        synchronized="false"
+        visibility="public"
+        bridge="false"
+        synthetic="false"
+        jni-signature="()V" />
+      <method
+        abstract="false"
+        deprecated="not deprecated"
+        final="false"
+        name="onStartCommand"
+        native="false"
+        return="int"
+        jni-return="I"
+        static="false"
+        synchronized="false"
+        visibility="public"
+        bridge="false"
+        synthetic="false"
+        jni-signature="(Landroid/content/Intent;II)I">
+        <parameter
+          name="p0"
+          type="android.content.Intent"
+          jni-type="Landroid/content/Intent;" />
+        <parameter
+          name="p1"
+          type="int"
+          jni-type="I" />
+        <parameter
+          name="p2"
+          type="int"
+          jni-type="I" />
+      </method>
+    </class>
+  </package>
+</api>

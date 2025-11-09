@@ -1,0 +1,22 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.EstadisticasMemoriaPage"
+             Title="Estadísticas - Memoria"
+             BackgroundColor="#FDFDFD">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label Text="Resumen del minijuego Memoria"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="LblVecesJugadas" FontSize="16"/>
+        <Label x:Name="LblVecesGanadas" FontSize="16"/>
+        <Label x:Name="LblTiempoTotal" FontSize="16"/>
+        <Label x:Name="LblPromedio" FontSize="16"/>
+
+        <Button Text="Volver al Home" Clicked="OnVolverHomeClicked" />
+
+    </VerticalStackLayout>
+</ContentPage>

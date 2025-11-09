@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.TriviaPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{Binding CategoryBackgroundColor}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Category Image -->
+        <Image Grid.Row="0"
+               x:Name="CategoryImage"
+               Source="{Binding CategoryImageSource}"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               HeightRequest="400"
+               Margin="0,10,0,0"/>
+
+        <!-- Header -->
+        <Label Grid.Row="1"
+               Text="Ciencias"
+               FontFamily="rethink-sans-extra-bold"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               TextColor="#000000"
+               Margin="0,10,0,20"/>
+
+        <!-- Question and Answers -->
+        <Grid Grid.Row="2"
+              Padding="20"
+              RowDefinitions="Auto,Auto,Auto,Auto"
+              ColumnDefinitions="*,*">
+
+            <!-- Question Display -->
+            <Label x:Name="QuestionLabel"
+                   Grid.Row="0"
+                   Grid.ColumnSpan="2"
+                   Text="¿Cuál es la capital de Francia?"
+                   FontFamily="RethinkSans-VariableFont_wght"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   TextColor="#000000"/>
+
+            <!-- Answer Buttons -->
+            <Button x:Name="Option1Button"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="Opción 1"
+                    FontFamily="rethink-sans-extra-bold"
+                    Clicked="OnOptionClicked"
+                    BackgroundColor="#FFFFFF"
+                    TextColor="#000000"
+                    CornerRadius="10"
+                    Margin="5"
+                    HeightRequest="50"/>
+
+            <Button x:Name="Option2Button"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Text="Opción 2"
+                    FontFamily="rethink-sans-extra-bold"
+                    Clicked="OnOptionClicked"
+                    BackgroundColor="#FFFFFF"
+                    TextColor="#000000"
+                    CornerRadius="10"
+                    Margin="5"
+                    HeightRequest="50"/>
+
+            <Button x:Name="Option3Button"
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Text="Opción 3"
+                    FontFamily="rethink-sans-extra-bold"
+                    Clicked="OnOptionClicked"
+                    BackgroundColor="#FFFFFF"
+                    TextColor="#000000"
+                    CornerRadius="10"
+                    Margin="5"
+                    HeightRequest="50"/>
+
+            <Button x:Name="Option4Button"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Text="Opción 4"
+                    FontFamily="rethink-sans-extra-bold"
+                    Clicked="OnOptionClicked"
+                    BackgroundColor="#FFFFFF"
+                    TextColor="#000000"
+                    CornerRadius="10"
+                    Margin="5"
+                    HeightRequest="50"/>
+        </Grid>
+
+        <!--<Button Text="Guardar y Salir" 
+                Clicked="OnSaveAndExitClicked" 
+                HorizontalOptions="Center" 
+                VerticalOptions="End" 
+                Margin="10" 
+                BackgroundColor="#42B6AB" 
+                TextColor="White"/>-->
+
+        <!-- Status/Next Button -->
+        <Button Grid.Row="3"
+                x:Name="NextButton"
+                Text="Siguiente"
+                FontFamily="rethink-sans-extra-bold"
+                Clicked="OnNextClicked"
+                BackgroundColor="#FFA500"
+                TextColor="#FFFFFF"
+                CornerRadius="10"
+                Margin="20"
+                IsVisible="False"
+                HeightRequest="50"/>
+
+        
+        
+    </Grid>
+</ContentPage>

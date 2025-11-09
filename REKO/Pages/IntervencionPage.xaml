@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.IntervencionPage"
+             BackgroundColor="{StaticResource ColSurface}">
+
+    <Grid RowDefinitions="Auto, Auto">
+        <ScrollView>
+            <VerticalStackLayout>
+                <Label Text="Esta app está bloqueada por el momento"
+                   VerticalOptions="Center"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="30,0,30,0"/>
+
+                <Label Text="Estás en tu bloque de estudio"
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
+
+                <Label Text="Tu mente te lo va agradecer. Tomá un respiro o entrená tu foco antes de volver."
+                   FontSize="13"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center"
+                   Margin="75,0,75,15"/>
+
+                <Button Text="Probar una pausa o juego"
+                        CornerRadius="30"
+                        HeightRequest="50"
+                        VerticalOptions="Fill"
+                        TextColor="White"
+                        BackgroundColor="{StaticResource ColPrimary}"
+                        Margin="20,0,20,10"
+                        Clicked="AbrirPageOpciones"/>
+
+                <Button Text="Desbloquear igualmente"
+                        CornerRadius="30"
+                        HeightRequest="50"
+                        VerticalOptions="Fill"
+                        TextColor="Black"
+                        BackgroundColor="{StaticResource ColCardBackground}"
+                        BorderColor="{StaticResource ColPrimary}"
+                        Margin="20,0,20,10"/>
+
+                <Image Source="reko012.png"
+                       HeightRequest="400"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="0,0,0,15"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.QuizPage4"
+             Title="QuizPage4"
+             BackgroundColor="#4B2C75">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="2. ¿Cómo conociste Reko?" 
+                   FontSize="20" TextColor="White" FontAttributes="Bold"/>
+
+            <Button Text="Instagram"
+                    BackgroundColor="White"
+                    TextColor="#4B2C75"
+                    BorderColor="#4B2C75"
+                    BorderWidth="1"
+                    CornerRadius="10"
+                    Clicked="OnOptionSelected"/>
+
+            <Button Text="TikTok"
+                    BackgroundColor="White"
+                    TextColor="#4B2C75"
+                    BorderColor="#4B2C75"
+                    BorderWidth="1"
+                    CornerRadius="10"
+                    Clicked="OnOptionSelected"/>
+
+            <Button Text="Recomendación de un amigo"
+                    BackgroundColor="White"
+                    TextColor="#4B2C75"
+                    BorderColor="#4B2C75"
+                    BorderWidth="1"
+                    CornerRadius="10"
+                    Clicked="OnOptionSelected"/>
+
+            <Button Text="WhatsApp"
+                    BackgroundColor="White"
+                    TextColor="#4B2C75"
+                    BorderColor="#4B2C75"
+                    BorderWidth="1"
+                    CornerRadius="10"
+                    Clicked="OnOptionSelected"/>
+
+            <Frame CornerRadius="10" Padding="0" HasShadow="False" BorderColor="#4B2C75">
+                <Entry Placeholder="Otra (especifícalo aquí)"
+                       BackgroundColor="White"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"/>
+            </Frame>
+
+            <Button Text="Continuar"
+                    BackgroundColor="#FFA500"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnNextClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="REKO.QuizPage1"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="¿Qué te está costando?"
+             BackgroundColor="{StaticResource ColCardBackground}">
+
+    <Grid>
+        <CarouselView x:Name="MainCarousel"
+                      ItemsSource="{Binding Items}"
+                      Loop="False"
+                      PeekAreaInsets="20"
+                      VerticalOptions="Fill"
+                      HorizontalOptions="Fill">
+
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="20">
+
+                        <!-- Card principal -->
+                        <Frame BackgroundColor="{StaticResource ColCardBackground}"
+                               CornerRadius="0"
+                               Padding="0"
+                               HasShadow="False">
+
+                            <Grid RowDefinitions="Auto,*,Auto" 
+                                  RowSpacing="0">
+
+                                <!-- Header -->
+                                <!--<Label Grid.Row="0"
+                                       Text="Elegí la opción que más te represente."
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"
+                                       HorizontalTextAlignment="Center"
+                                       Margin="20,30,20,10"/>-->
+
+                                <!-- Pregunta -->
+                                <Grid Grid.Row="0" ColumnDefinitions="2*,*" HorizontalOptions="Center">
+                                    <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,0,30">
+                                        <Label Text="{Binding Question}"
+                                               FontSize="16"
+                                               TextColor="Black"
+                                               HorizontalTextAlignment="Center"
+                                               Margin="20,0,20,0"/>
+                                    </Border>
+                                    <Image Source="reko005.png" Grid.Column="1" HeightRequest="75" Margin="10,0,10,20"/>
+                                </Grid>
+
+                                <!-- Opciones -->
+                                <ScrollView Grid.Row="1">
+                                    <StackLayout Spacing="15" 
+                                                 Padding="20,0,20,20"
+                                                 BindableLayout.ItemsSource="{Binding Options}">
+
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Frame BackgroundColor="{Binding BackgroundColor}"
+                                                       BorderColor="{Binding BorderColor}"
+                                                       CornerRadius="15"
+                                                       Padding="20,15"
+                                                       HasShadow="False">
+
+                                                    <Grid>
+                                                        <Label Text="{Binding Text}"
+                                                               FontSize="14"
+                                                               TextColor="{Binding TextColor}"
+                                                               HorizontalOptions="Start"
+                                                               VerticalOptions="Center"
+                                                               LineBreakMode="WordWrap"/>
+
+                                                        <!-- Checkmark cuando está seleccionado -->
+                                                        <Label Text="✓"
+                                                               FontSize="16"
+                                                               FontAttributes="Bold"
+                                                               TextColor="{Binding BackgroundColor}"
+                                                               BackgroundColor="{Binding TextColor}"
+                                                               HorizontalOptions="End"
+                                                               VerticalOptions="Center"
+                                                               WidthRequest="24"
+                                                               HeightRequest="24"
+                                                               HorizontalTextAlignment="Center"
+                                                               VerticalTextAlignment="Center"
+                                                               IsVisible="{Binding IsSelected}"/>
+                                                    </Grid>
+
+                                                    <Frame.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnOptionTapped"/>
+                                                    </Frame.GestureRecognizers>
+
+                                                </Frame>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+
+                                    </StackLayout>
+                                </ScrollView>
+
+                                <!-- Botón Continuar -->
+                                <Button Grid.Row="2"
+                                        Text="Continuar"
+                                        BackgroundColor="{Binding ContinueButtonColor}"
+                                        TextColor="White"
+                                        FontAttributes="Bold"
+                                        CornerRadius="25"
+                                        HeightRequest="50"
+                                        Margin="20,0,20,60"
+                                        Clicked="OnContinueClicked"
+                                        IsEnabled="{Binding CanContinue}"/>
+
+                            </Grid>
+                        </Frame>
+
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <!-- Indicadores -->
+        <IndicatorView x:Name="CarouselIndicator"
+                       IndicatorColor="{StaticResource ColLearn}"
+                       SelectedIndicatorColor="#8e2f87"
+                       HorizontalOptions="Center"
+                       VerticalOptions="End"
+                       Margin="0,0,0,20"
+                       IndicatorsShape="Circle"/>
+
+    </Grid>
+</ContentPage>

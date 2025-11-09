@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.HomePage"
+             BackgroundColor="#FFF7F2">
+
+    <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="#FFF7F2">
+
+        <!-- Header -->
+        <Grid Padding="0,0,0,20" BackgroundColor="#FFF7F2">
+            <Border BackgroundColor="{StaticResource ColPrimary}"
+            StrokeShape="RoundRectangle 0,0,20,20"
+            Stroke="Transparent"
+            VerticalOptions="Start"
+            HeightRequest="80">
+
+                <Grid Padding="20,16" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <!--<Label Text="¡Hola,"
+                           TextColor="White"
+                           FontSize="16"/>-->
+                        <HorizontalStackLayout Spacing="12">
+                            <Image Source="user.png" 
+                                   x:Name="ImgPerfil"
+                                   HeightRequest="25" 
+                                   WidthRequest="25"
+                                   Aspect="AspectFill"/>
+                            <Label x:Name="LblNombreUsuario"
+                                    Text="Santiago Romero!"
+                                    TextColor="White"
+                                    FontSize="16" 
+                                    FontAttributes="Bold"/>
+                        </HorizontalStackLayout>
+                        
+                    </VerticalStackLayout>
+
+                    <Image Grid.Column="1"
+                   Source="notification.png"
+                   HeightRequest="26" 
+                   WidthRequest="26"
+                   VerticalOptions="Center" />
+                </Grid>
+
+            </Border>
+        </Grid>
+
+        <!-- Contenido Principal -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Tarjeta de Progreso Principal -->
+                <!--<Border BackgroundColor="{StaticResource ColSecundary}"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="Transparent">
+                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="16">-->
+
+                        <!-- Título y Barra de Progreso -->
+                        <!--<VerticalStackLayout Grid.Row="0" Spacing="12">
+                            <Label Text="Tu progreso de hoy"
+                                   TextColor="{StaticResource ColPrimary}"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+
+                            -->
+                        <!-- Barra de progreso principal -->
+                        <!--
+                            <Grid HeightRequest="12" Margin="0,8,0,0">
+                                <BoxView BackgroundColor="White"
+                                         CornerRadius="6" />
+                                <BoxView BackgroundColor="{StaticResource ColPrimary}"
+                                         CornerRadius="6"
+                                         WidthRequest="180"
+                                         HorizontalOptions="Start" />
+                            </Grid>
+
+                            -->
+                        <!--<Label Text="60%"
+                                   TextColor="White"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />-->
+                        <!--
+                        </VerticalStackLayout>
+
+                        -->
+                        <!-- Progresos Circulares -->
+                        <!--
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                            -->
+                        <!-- Tiempo de Concentración - Columna 0 -->
+                        <!--
+                            <VerticalStackLayout Grid.Column="0" 
+                                                 HorizontalOptions="Center" 
+                                                 Spacing="8">
+                                <Grid WidthRequest="70" HeightRequest="70" HorizontalOptions="Center">
+                                    -->
+                        <!-- Fondo del círculo -->
+                        <!--
+                                    <Ellipse Fill="{StaticResource ColSecundary}" />
+                                    -->
+                        <!-- Progreso -->
+                        <!--
+                                    <Ellipse Fill="{StaticResource ColPrimary}"
+                                             Margin="4,12,4,4"
+                                             HorizontalOptions="Fill"
+                                             VerticalOptions="Start" />
+                                    -->
+                        <!-- Texto interno -->
+                        <!--
+                                    <Label Text="80%"
+                                           TextColor="{StaticResource ColPrimary}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                                <Label Text="Tiempo de concentración"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" />
+                                <Label Text="2h, 30m / 4h"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       FontSize="10"
+                                       HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+
+                            -->
+                        <!-- Descansos Saludables - Columna 1 -->
+                        <!--
+                            <VerticalStackLayout Grid.Column="1" 
+                                                 HorizontalOptions="Center" 
+                                                 Spacing="8">
+                                <Grid WidthRequest="70" HeightRequest="70" HorizontalOptions="Center">
+                                    <Ellipse Fill="{StaticResource ColSecundary}" />
+                                    <Ellipse Fill="{StaticResource ColPrimary}"
+                                             Margin="4,12,4,4"
+                                             HorizontalOptions="Fill"
+                                             VerticalOptions="Start" />
+                                    <Label Text="75%"
+                                           TextColor="{StaticResource ColPrimary}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                                <Label Text="Descansos saludables"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" />
+                                <Label Text="3 / 6"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       FontSize="10"
+                                       HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+
+                            -->
+                        <!-- Lecciones Aprendidas - Columna 2 -->
+                        <!--
+                            <VerticalStackLayout Grid.Column="2" 
+                                                 HorizontalOptions="Center" 
+                                                 Spacing="8">
+                                <Grid WidthRequest="70" HeightRequest="70" HorizontalOptions="Center">
+                                    <Ellipse Fill="{StaticResource ColSecundary}" />
+                                    <Ellipse Fill="{StaticResource ColPrimary}"
+                                             Margin="4,12,4,4"
+                                             HorizontalOptions="Fill"
+                                             VerticalOptions="Start" />
+                                    <Label Text="50%"
+                                           TextColor="{StaticResource ColPrimary}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                                <Label Text="Lecciones aprendidas"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" />
+                                <Label Text="1 / 2"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       FontSize="10"
+                                       HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Grid>-->
+
+                        <!-- Línea divisoria -->
+                        <!--<BoxView Grid.Row="2" 
+                                 HeightRequest="1" 
+                                 BackgroundColor="{StaticResource ColPrimary}" 
+                                 Margin="0,10,0,0"/>
+
+                    </Grid>
+                </Border>-->
+
+                <!-- Sección: Funciones que mejoran tu día -->
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Funciones que mejoran tu día"
+                           TextColor="#1F2937"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                        <!-- Establecer tiempo de enfoque -->
+                        <Border BackgroundColor="#E9E9E2"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="clock.png" 
+                                       Margin="0,10,0,8" 
+                                       HeightRequest="20"
+                                       WidthRequest="20"/>
+
+                                <Label Text="Establecer tiempo de enfoque" 
+                                       TextColor="{StaticResource ColPrimary}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       Margin="0,0,0,8"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label Text="Bloquea aplicaciones
+                                       que distraen" 
+                                       TextColor="Black"
+                                       FontSize="10"
+                                       Margin="0,0,0,10"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Descansos saludables -->
+                        <Border BackgroundColor="#E9E9E2"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent"
+                                Grid.Column="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="books.png" 
+                                       Margin="0,10,0,8" 
+                                       HeightRequest="20"
+                                       WidthRequest="20"/>
+
+                                <Label Text="Descansos
+                                       saludables" 
+                                       TextColor="#47a7aa"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       Margin="0,0,0,8"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label Text="Minijuegos divertidos 
+                                       para pasar el rato" 
+                                       TextColor="Black"
+                                       FontSize="10"
+                                       Margin="0,0,0,10"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Aprender -->
+                        <Border BackgroundColor="#E9E9E2"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent"
+                                Grid.Row="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="IrAAprender"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="light.png" 
+                                       Margin="0,10,0,8" 
+                                       HeightRequest="20"
+                                       WidthRequest="20"/>
+
+                                <Label Text="Aprender" 
+                                       TextColor="{StaticResource ColSecundary}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       Margin="0,0,0,8"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label Text="Aprende consejos
+                                       sobre productividad" 
+                                       TextColor="Black"
+                                       FontSize="10"
+                                       Margin="0,0,0,10"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Mis estadísticas -->
+                        <Border BackgroundColor="#E9E9E2"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent"
+                                Grid.Row="1"
+                                Grid.Column="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="IrAMisEstadisticas"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="stats.png" 
+                                       Margin="0,10,0,8" 
+                                       HeightRequest="20"
+                                       WidthRequest="20"/>
+
+                                <Label Text="Mis estadisticas" 
+                                       TextColor="#BEBE90"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       Margin="0,0,0,8"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label Text="Sigue tu progreso" 
+                                       TextColor="Black"
+                                       FontSize="10"
+                                       Margin="0,0,0,10"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Sección REKO+ -->
+                <Border BackgroundColor="{StaticResource ColSecundary}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="0">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="0">
+
+                        <!-- Contenido de texto a la izquierda -->
+                        <VerticalStackLayout Grid.Column="0" 
+                            Spacing="8"
+                            Padding="20,20,10,20"
+                            VerticalOptions="Start">
+                            <Image Source="icono_morado.png" 
+                                   Margin="0,0,0,10"/>
+
+                            <Label Text="Desbloquea funciones avanzadas y análisis detallado sobre tu progreso."
+                                   TextColor="White"
+                                   FontSize="14" 
+                                   LineBreakMode="WordWrap"
+                                   Margin="0" />
+
+                            <Border Style="{StaticResource MiniCard}"
+                                    Margin="0,5,0,5"
+                                    Padding="20,5,20,5"
+                                    HorizontalOptions="Start">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="IrARekoPlus"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="Quiero saber más"
+                                       FontSize="11"
+                                       TextColor="{StaticResource ColPrimary}"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Imagen a la derecha -->
+                        <Image Grid.Column="1" 
+                               Source="reko009.png"
+                               HeightRequest="175"
+                               WidthRequest="175" 
+                               HorizontalOptions="End"
+                               VerticalOptions="End"
+                               Margin="0,0,-10,-10"/>
+
+                    </Grid>
+                </Border>
+
+                <!-- Consejo del día -->
+                <Border BackgroundColor="{StaticResource ColCardBackground}"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent">
+
+                    <VerticalStackLayout Spacing="16">
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Image Source="bell.png" 
+                                   HeightRequest="22" 
+                                   WidthRequest="22" 
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Consejo del día"
+                                   TextColor="{StaticResource ColPrimary}"
+                                   FontSize="14"
+                                   FontAttributes="Bold" />
+                        </HorizontalStackLayout>
+
+                        <Label Text="La Técnica Pomodoro (25 minutos de trabajo concentrado seguido de un descanso de 5 minutos) puede mejorar significativamente tu productividad."
+                               TextColor="Black"
+                               FontSize="12"
+                               LineBreakMode="WordWrap"
+                               LineHeight="1.4" />
+
+                        <Label Text="Más información"
+                               TextColor="{StaticResource ColPrimary}"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="End"
+                               VerticalOptions="Center"/>
+
+                        <!--<Button Text="Ver pagina carusel"
+                                Clicked="AbrirPageIntervencion"/>-->
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navbar -->
+        <Grid Grid.Row="2" 
+              HeightRequest="80" 
+              BackgroundColor="{StaticResource ColPrimary}"
+              Padding="0,8,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Inicio -->
+            <VerticalStackLayout Grid.Column="0" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center" 
+                                Spacing="4">
+                <Image Source="home.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50"/>
+
+            </VerticalStackLayout>
+
+            <!-- Enfocar -->
+            <VerticalStackLayout Grid.Column="1" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center" 
+                                Spacing="4">
+                <Image Source="reloj.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAEstablecerEnfoque"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Botón Central -->
+            <Border Grid.Column="2"
+                    WidthRequest="75"
+                    HeightRequest="75"
+                    VerticalOptions="Start"
+                    Stroke="Transparent"
+                    StrokeThickness="0">
+                <Image Source="plus_icon.png" 
+                       HeightRequest="62" 
+                       WidthRequest="62" 
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFabPlusTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Descansos -->
+            <VerticalStackLayout Grid.Column="3" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center" 
+                                Spacing="4">
+                <Image Source="libro.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMinijuegos"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+            <!-- Perfil -->
+            <VerticalStackLayout Grid.Column="4" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center" 
+                                Spacing="4">
+                <Image Source="perfil.png" 
+                       HeightRequest="50" 
+                       WidthRequest="50" >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IrAMiPerfil"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

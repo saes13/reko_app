@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="REKO.IntroQuiz"
+             BackgroundColor="White">
+
+    <Grid>
+        <!-- Fondo tenue -->
+        <!--<Image Source="bg1.png"
+           Aspect="AspectFill"
+           Opacity="0.25"/>-->
+
+        <!-- Contenido central -->
+        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="25">
+            <!--<Image Source="icono.png"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               HeightRequest="50"
+               Margin="0,0,0,0"
+               x:Name="LblNombre"/>-->
+
+            <Label Text="Hola soy REKO"
+               FontSize="24"
+               TextColor="{StaticResource ColPrimary}"
+               HorizontalOptions="Center"
+               Margin="0,70,0,0"
+               Opacity="0"
+               x:Name="LblSaludo"/>
+
+            <Label Text="Estoy acá para ayudarte a crear tu propio equilibrio entre foco y descanso."
+                   FontSize="12"
+                   TextColor="{StaticResource ColPrimary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="50,0,50,0"
+                   Opacity="0"
+                   x:Name="LblEslogan"/>
+
+            <Image Source="reko001.png"
+               Aspect="AspectFill"
+               Opacity="0"
+               Margin="0"
+               x:Name="LogoImage"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
